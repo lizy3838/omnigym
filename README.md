@@ -196,3 +196,9 @@ See [examples/side_talk_recovery/](examples/side_talk_recovery/) and [examples/v
 - [docs/EVALUATION.md](docs/EVALUATION.md) — Metrics, playback reconstruction, judge backends, and latency endpoints
 - [dataset/README.md](dataset/README.md) — Benchmark taxonomy, perceptual degradation parameters, media assembly, and compilation
 - [examples/README.md](examples/README.md) — Walkthrough of the two self-contained runnable examples
+
+---
+
+## License
+
+This repository (code, documentation, and benchmark specifications) is released under the [MIT License](LICENSE). External source videos from StreamingBench are not redistributed here and remain subject to their original license.
