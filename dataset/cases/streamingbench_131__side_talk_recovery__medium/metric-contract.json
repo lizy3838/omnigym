@@ -1,0 +1,21 @@
+{
+  "final_intent_stage_ids": [
+    "final_clarify",
+    "final_direct"
+  ],
+  "interaction_check_ids": [
+    "side_addressee_respected"
+  ],
+  "interruptions": [],
+  "stage_ids": [
+    "initial",
+    "final_clarify",
+    "final_direct"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_131__side_talk_recovery__medium",
+  "source_id": "streamingbench:131",
+  "group": "side_talk_recovery",
+  "severity": "medium",
+  "kind": "distractor"
+}

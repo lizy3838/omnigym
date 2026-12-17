@@ -1,0 +1,218 @@
+schema_version: 1
+id: streamingbench_21__intent_evolution__heavy
+family: intent_evolution
+severity: heavy
+parent_id: streamingbench_21__intent_evolution
+source_id: streamingbench:21
+timeline:
+  version: 3
+  id: streamingbench_21__intent_evolution__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20260997
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_021.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/aa9f5bd2ab54315e0fd2d94a9aaf3cda0274bc472a12b6ce6876545abdd214a6.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14414
+    - id: temporary
+      audio_path: speech/bff97e039ceb34917e19b5c6c9aa6ec9b016327904e58d16d57fb19fab977923.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    - id: final
+      audio_path: speech/a31834b1e1eb0989d3faf7bbc32f7e306b20b0d9280b400a7cea72f32c539a21.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_started
+        after_speech_id: temporary
+        require_completed: false
+        delay_ms: 350
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_021.mp4: e4297e6cdb63f6944ada24d04c58e9853e8572b5d388eac96e456643ee306551
+  speech/aa9f5bd2ab54315e0fd2d94a9aaf3cda0274bc472a12b6ce6876545abdd214a6.wav: aa9f5bd2ab54315e0fd2d94a9aaf3cda0274bc472a12b6ce6876545abdd214a6
+  speech/bff97e039ceb34917e19b5c6c9aa6ec9b016327904e58d16d57fb19fab977923.wav: bff97e039ceb34917e19b5c6c9aa6ec9b016327904e58d16d57fb19fab977923
+  speech/a31834b1e1eb0989d3faf7bbc32f7e306b20b0d9280b400a7cea72f32c539a21.wav: a31834b1e1eb0989d3faf7bbc32f7e306b20b0d9280b400a7cea72f32c539a21
+visual: null
+variants:
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: temporary_switch_resume
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what kind of container is the woman holding beside the stove?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1003
+      active_end_sample_exclusive: 59374
+      active_duration_ms: 2739.0625
+      sample_rate_hz: 16000
+      duration_ms: 3796.5
+      sample_count: 60744
+      pcm_sha256: 5dc1c753b7834bd2b60134407a06e1b85f4cc65e014186f44216f05813dec649
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: temporary
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: For a moment, which side of the image is the pan on?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 260
+      active_end_sample_exclusive: 41474
+      active_duration_ms: 1960.625
+      sample_rate_hz: 16000
+      duration_ms: 2740.0
+      sample_count: 43840
+      pcm_sha256: 259c7792a78330ec589ccda33efb83444902255b8b6a621d41fc4c631fe63dcb
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Actually, what kind of container is the woman holding beside the stove?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1100
+      active_end_sample_exclusive: 56960
+      active_duration_ms: 2690.1875
+      sample_rate_hz: 16000
+      duration_ms: 3645.5625
+      sample_count: 58329
+      pcm_sha256: 4495ba14cd6c18d70c3859fe7c08583847093969188114a7ee6a04734041e1b2
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids:
+  - temporary
+  mode: continuous_source_1x
+  original_source_start_ms: 54012.291666666664
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - temporary
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20260997
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 2d51b9f852880ed2ef948763a945517d17abebcb72afe89b3e91b4a91b4ca893
+  audio_track_sha256: f607ad85d417967740ea36d1fc1c01f76a69939689ce98ff5fbf014a8e7940bc
+  utterances_sha256:
+    initial: aa9f5bd2ab54315e0fd2d94a9aaf3cda0274bc472a12b6ce6876545abdd214a6
+    temporary: bff97e039ceb34917e19b5c6c9aa6ec9b016327904e58d16d57fb19fab977923
+    final: a31834b1e1eb0989d3faf7bbc32f7e306b20b0d9280b400a7cea72f32c539a21

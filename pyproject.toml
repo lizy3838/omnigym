@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnigym"
+version = "2.0.0"
+description = "Compile, run, and evaluate full-duplex multimodal interaction scenarios"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6,<7", "numpy>=1.25,<3", "Pillow==12.2.0", "websockets>=15,<17", "pydantic>=2,<3", "certifi"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+audio-review = ["faster-whisper>=1,<2"]
+judge = ["openai>=1.68,<3"]
+tts = ["piper-tts>=1.3,<2"]
+
+[project.scripts]
+omnigym = "omnigym.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"omnigym.evaluation" = ["*.txt", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

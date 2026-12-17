@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_344__visual_degradation__light",
+  "source_id": "streamingbench:344",
+  "base_task_id": "sb344_visual_v1__task_ec35f341e20ffd9f",
+  "final_intent": "Identify the destination of the basket-lowering action.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, where does the worker lower the wire basket?",
+      "intent": "Identify the destination of the basket-lowering action.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_344__visual_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Deep fryer/oil vat is correct. A sink, freezer or oven is wrong. Do not require the exact food type.",
+        "user_intent": "Identify the destination of the basket-lowering action."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "d1d185b9b9143534254221d07f900237e937d29db0989ed1539e279643dd4c86",
+      "source_ms": 8000.0,
+      "original_source_ms": 8000.0,
+      "original_source_pts": 102400,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/d1d185b9b9143534254221d07f900237e937d29db0989ed1539e279643dd4c86.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "c3d26a1fa7ba15bc0ad3943b0309b625dabb1af395e04e612dd20ef635b60a9f",
+      "source_ms": 10000.0,
+      "original_source_ms": 10000.0,
+      "original_source_pts": 128000,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/c3d26a1fa7ba15bc0ad3943b0309b625dabb1af395e04e612dd20ef635b60a9f.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

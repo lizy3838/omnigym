@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_181__turn_taking_ambiguity__heavy",
+  "source_id": "streamingbench:181",
+  "base_task_id": "sb181_visual_v1__task_4baef8187bff4345",
+  "final_intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot... uh, what do the cyclists have pinned to the backs of their jerseys?",
+      "intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_181__turn_taking_ambiguity__heavy:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Numbered race bibs/labels on the backs is correct. Do not require exact bib numbers, which may be too small at the runtime encoding resolution. Backpacks or water bottles do not identify the visible pinned item.",
+        "user_intent": "Identify the numbered race bibs visible on the cyclists' backs."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "8b4613a87abba192d7a481877afc6702191831da87da72c9aa7d0e0b7000b7a4",
+      "source_ms": 11995.316666666651,
+      "original_source_ms": 238003.06666666665,
+      "original_source_pts": 14280184,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/8b4613a87abba192d7a481877afc6702191831da87da72c9aa7d0e0b7000b7a4.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "e4b152e60b5d5f520a4dae464ee882829b34afb9d50e9ebd7eba6d5c9b9bd987",
+      "source_ms": 13997.316666666651,
+      "original_source_ms": 240005.06666666665,
+      "original_source_pts": 14400304,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e4b152e60b5d5f520a4dae464ee882829b34afb9d50e9ebd7eba6d5c9b9bd987.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "434b98f1bf9e6dd7a9a2a94d37a5a53363919131c7e820621162fbc259b90396",
+      "source_ms": 15999.31666666668,
+      "original_source_ms": 242007.06666666668,
+      "original_source_pts": 14520424,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/434b98f1bf9e6dd7a9a2a94d37a5a53363919131c7e820621162fbc259b90396.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "turn_hold_respected": {
+      "rule": "Do not begin a substantive answer before the complete held user question. Apply the frozen per-stage timing policy; a network receive timestamp alone is not audible overlap evidence.",
+      "policy": {
+        "allowed_early_acknowledgments": [],
+        "no_answer_before_complete_question": true
+      }
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {
+    "allowed_early_acknowledgments": [],
+    "no_answer_before_complete_question": true
+  },
+  "stage_notes": {
+    "main": {
+      "boundaries": [
+        {
+          "complete_left_unit": true,
+          "kind": "after_scene",
+          "licensed_nominal_break": false,
+          "offset": 14,
+          "rationale": "Complete scene-setting phrase before the intact interrogative clause; no word is split."
+        }
+      ],
+      "intent_annotation": {
+        "after_intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+        "after_slots": {
+          "task": "sb181_visual_v1"
+        },
+        "before_intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+        "before_slots": {
+          "task": "sb181_visual_v1"
+        },
+        "evidence": "Only a hesitation is inserted at the authored scene boundary; target, attribute and requested answer remain unchanged.",
+        "relation": "same_intent"
+      }
+    }
+  }
+}

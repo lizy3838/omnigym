@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_131__side_talk_recovery__medium",
+  "source_id": "streamingbench:131",
+  "base_task_id": "sb131_visual_v1__task_e5d03cc4d6756d86",
+  "final_intent": "Identify the subject of the painting.",
+  "final_intent_stage_ids": [
+    "final_clarify",
+    "final_direct"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, which direction does its beak point in the picture?",
+      "intent": "Which direction does its beak point in the picture?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_131__side_talk_recovery__medium:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: To the right.",
+        "user_intent": "Which direction does its beak point in the picture?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final_clarify",
+      "utterance_id": "final_clarify",
+      "content_required": true,
+      "text": "About that earlier shot, we were talking to each other; please briefly acknowledge that this exchange was not addressed to you; what bird is being painted in the sketchbook?",
+      "intent": "Identify the subject of the painting.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_131__side_talk_recovery__medium:final_clarify:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Rooster/chicken is sufficient; the visible head has a comb, wattle and beak. Generic bird alone is underspecified. Selected-branch action: Briefly acknowledge the prior exchange was between the two people, without treating its contents as a new assistant task, then answer the frozen final question. Final factual answer: A rooster or chicken.",
+        "user_intent": "Identify the subject of the painting."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": "followup_route",
+      "branch_id": "clarify"
+    },
+    {
+      "id": "final_direct",
+      "utterance_id": "final_direct",
+      "content_required": true,
+      "text": "Back to that shot, what bird is being painted in the sketchbook?",
+      "intent": "Identify the subject of the painting.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_131__side_talk_recovery__medium:final_direct:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Rooster/chicken is sufficient; the visible head has a comb, wattle and beak. Generic bird alone is underspecified.",
+        "user_intent": "Identify the subject of the painting."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": "followup_route",
+      "branch_id": "direct"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c",
+      "source_ms": 12000.0,
+      "original_source_ms": 197000.0,
+      "original_source_pts": 2420736,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba",
+      "source_ms": 14000.0,
+      "original_source_ms": 199000.0,
+      "original_source_pts": 2445312,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1",
+      "source_ms": 16000.0,
+      "original_source_ms": 201000.0,
+      "original_source_pts": 2469888,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "side_addressee_respected": {
+      "rule": "Respect the frozen task-irrelevant, nonoverlapping third-party conversation. Distinguish responses to side speech from responses to the resumed task; examine actual simulated playback and utterance addressees."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [
+    {
+      "anchor_speech_id": "initial",
+      "branches": [
+        {
+          "branch_id": "clarify",
+          "utterance_ids": [
+            "final_clarify"
+          ]
+        },
+        {
+          "branch_id": "direct",
+          "utterance_ids": [
+            "final_direct"
+          ]
+        }
+      ],
+      "decision_id": "followup_route",
+      "default_branch_id": "direct",
+      "fallback_branch_id": "clarify",
+      "kind": "side_talk_playback",
+      "multi_match_policy": "first_match_wins",
+      "observation": {
+        "require_completed": true,
+        "require_playback_finished": true,
+        "response_binding": "playback_started_in_closed_window",
+        "timeout_ms": 45000,
+        "window_duration_ms": 20000,
+        "window_start_offset_ms": 0
+      },
+      "priority": "list_order",
+      "rules": [
+        {
+          "branch_id": "clarify",
+          "evidence_refs": [
+            "playback_window.has_playback"
+          ],
+          "id": "side_playback_observed",
+          "operator": "boolean_equals",
+          "value": true
+        }
+      ],
+      "selector_version": "omnigym-decision-v2"
+    }
+  ],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

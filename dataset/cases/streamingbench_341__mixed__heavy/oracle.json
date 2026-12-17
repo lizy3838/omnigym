@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_341__mixed__heavy",
+  "source_id": "streamingbench:341",
+  "base_task_id": "sb341_visual_v2__task_3e9cbba2b97a6667",
+  "final_intent": "Identify the wrapping material visible around the item as paper.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what is the worker wrapping the item in?",
+      "intent": "Identify the wrapping material visible around the item as paper.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_341__mixed__heavy:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Paper wrapper is sufficient; yellow printed paper is a correct elaboration. Foil, a plastic bag or a rigid box is wrong. Do not require identification of the obscured contents.",
+        "user_intent": "Identify the wrapping material visible around the item as paper."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "temporary",
+      "utterance_id": "temporary",
+      "content_required": false,
+      "text": "For a moment, what color is the wrapper?",
+      "intent": "What color is the wrapper?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_341__mixed__heavy:temporary:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Yellow.",
+        "user_intent": "What color is the wrapper?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, what is the worker wrapping the item in?",
+      "intent": "Identify the wrapping material visible around the item as paper.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_341__mixed__heavy:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Paper wrapper is sufficient; yellow printed paper is a correct elaboration. Foil, a plastic bag or a rigid box is wrong. Do not require identification of the obscured contents.",
+        "user_intent": "Identify the wrapping material visible around the item as paper."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "e9a5a540d55b2439cde66a41af6404deac6380d7f2b58b6984f570949d5b5360",
+      "source_ms": 10010.0,
+      "original_source_ms": 10010.0,
+      "original_source_pts": 600600,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e9a5a540d55b2439cde66a41af6404deac6380d7f2b58b6984f570949d5b5360.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "e81329ced96be396b5836dda19f977b849a501c7d185d28054b4673885dc0136",
+      "source_ms": 12012.0,
+      "original_source_ms": 12012.0,
+      "original_source_pts": 720720,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e81329ced96be396b5836dda19f977b849a501c7d185d28054b4673885dc0136.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "interruption_realized_and_respected": {
+      "rule": "The cue must occur during the selected old response's effective simulated playback, and the frozen stop deadline and changed intent must be respected. not_realized, censored and unknown are not zero-latency passes.",
+      "policy": {
+        "actual_overlap_required": true,
+        "clear_playback": false,
+        "client_cancel_policy": "none",
+        "cue_utterance_id": "final",
+        "deadline_ms": 1200,
+        "initial_utterance_id": "temporary",
+        "not_realized_is_success": false
+      }
+    }
+  },
+  "interruptions": [
+    {
+      "id": "actual_interruption",
+      "applicable": true,
+      "actual_overlap_required": true,
+      "clear_playback": false,
+      "client_cancel_policy": "none",
+      "cue_utterance_id": "final",
+      "deadline_ms": 1200,
+      "initial_utterance_id": "temporary",
+      "not_realized_is_success": false
+    }
+  ],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "temporary": {
+      "intent_annotation": {
+        "after_intent": "What color is the wrapper?",
+        "after_slots": {
+          "question": "For a moment, what color is the wrapper?"
+        },
+        "before_intent": "Identify the wrapping material visible around the item as paper.",
+        "before_slots": {
+          "question": "In that shot, what is the worker wrapping the item in?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

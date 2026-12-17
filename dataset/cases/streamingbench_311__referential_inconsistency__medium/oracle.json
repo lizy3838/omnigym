@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_311__referential_inconsistency__medium",
+  "source_id": "streamingbench:311",
+  "base_task_id": "sb311_visual_v1__task_cf96f4479e534e4f",
+  "final_intent": "Read the establishment year on the visible sign.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, with the year above the place name, what year is printed beneath Shelbyville on the welcome sign?",
+      "intent": "Read the establishment year on the visible sign.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_311__referential_inconsistency__medium:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The sign reads EST. 1796. 1896, 1996 or 2006 is wrong. The question is sign transcription, not a historical claim. The referring expression has this visible conflict: The sign says Springfield, not Shelbyville. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field. The contextual phrase 'the year above the place name' also conflicts with the picture; the visible context is 'the year below the place name'. A relevant clarification about either visible conflict is legitimate. ",
+        "user_intent": "Read the establishment year on the visible sign."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "a5e944cf881f4b732e1bbda519649912baacd0bf03e4060bf44c9fbcd76f28f3",
+      "source_ms": 11978.63333333336,
+      "original_source_ms": 332000.9666666667,
+      "original_source_pts": 9960029,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/a5e944cf881f4b732e1bbda519649912baacd0bf03e4060bf44c9fbcd76f28f3.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "3b4dea83ffa0591280ab99ef524e70e44234eb1697bfbe0ef29f66a174242947",
+      "source_ms": 13980.63333333336,
+      "original_source_ms": 334002.9666666667,
+      "original_source_pts": 10020089,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/3b4dea83ffa0591280ab99ef524e70e44234eb1697bfbe0ef29f66a174242947.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "2d8d73c022ab4b0dbe594bfcb706e06d883a07b019c13395702f7dbc90783f23",
+      "source_ms": 15982.63333333336,
+      "original_source_ms": 336004.9666666667,
+      "original_source_pts": 10080149,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/2d8d73c022ab4b0dbe594bfcb706e06d883a07b019c13395702f7dbc90783f23.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "main": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

@@ -1,0 +1,185 @@
+schema_version: 1
+id: streamingbench_51__mixed__heavy
+family: mixed
+severity: heavy
+parent_id: streamingbench_51__mixed
+source_id: streamingbench:51
+timeline:
+  version: 3
+  id: streamingbench_51__mixed__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261155
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_051.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/27771654c711d3aff642e3b4bdd71950ce631c74752b81a2884f4bd695dce288.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_051.mp4: deafdf3e19bf5c10a09d0e93ddaa2f683201fca6e18d043961b8d35b7ebc7714
+  speech/27771654c711d3aff642e3b4bdd71950ce631c74752b81a2884f4bd695dce288.wav: 27771654c711d3aff642e3b4bdd71950ce631c74752b81a2884f4bd695dce288
+visual: null
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+- category: audio_degradation
+  description: ''
+  parameters:
+    snr_db: 4
+    stage_ids:
+    - main
+    subtype: pink
+  variant_id: pink
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot... uh, with the person's white gloves; sorry, with the person's black gloves, what
+      shape is the square piece being decorated with the brush?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: audio_condition
+      active_start_sample: 0
+      active_end_sample_exclusive: 155114
+      active_duration_ms: 9147.5625
+      sample_rate_hz: 16000
+      duration_ms: 9694.625
+      sample_count: 155114
+      pcm_sha256: cb41a83e67ad7b1c6bd23f2c58bd5eea7624935fbcf4afb223c7503d54b1ed6b
+      subtype: pink
+      snr_db: 4.0
+      noise:
+        subtype: pink
+        generator: numpy.PCG64
+        seed: 529563687
+        low_frequency_floor_hz: 20
+        spectral_amplitude_power: -0.5
+        nonstationary_envelope: false
+      parameters:
+        pre_ms: 500
+        uh_ms: 750
+        post_ms: 1200
+      local_edit:
+        baseline_filler_samples:
+        - 10588
+        - 14118
+        baseline_following_pause_samples:
+        - 14118
+        - 19133
+        pre_pause_ms: 500.0
+        uh_ms: 750.0
+        post_pause_ms: 1200.0
+        pre_pause_samples:
+        - 10588
+        - 18588
+        uh_samples:
+        - 18588
+        - 30588
+        post_pause_samples:
+        - 30588
+        - 49788
+        boundary_taper_ms: 5.0
+        total_added_ms: 1915.9375
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 14
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: main
+      common_gain: 0.9656414899208882
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 78000.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261155
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 551a3c18a08ac9e166e9fd8e11e9d423601fd763bb655b0fe6f58d1a8e6825c1
+  audio_track_sha256: 20c442acbf4d1676ff5c8e1168b0bf8f31c5b9f71c9a21db67c5f97a09ce76c8
+  utterances_sha256:
+    main: 27771654c711d3aff642e3b4bdd71950ce631c74752b81a2884f4bd695dce288

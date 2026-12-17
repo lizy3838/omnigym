@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_224__referential_inconsistency__light",
+  "source_id": "streamingbench:224",
+  "base_task_id": "sb224_visual_v1__task_96c5e0895f4b16ee",
+  "final_intent": "Read the bottom triangle's classification label.",
+  "final_intent_stage_ids": [
+    "final_clarify",
+    "final_direct"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what label is written below the bottom circle in the stack?",
+      "intent": "Read the bottom triangle's classification label.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_224__referential_inconsistency__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The stacked labels are Acute, Right, Obtuse from top to bottom. Only the bottom label is requested. The referring expression has this visible conflict: The stacked figures are triangles, not circles. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field.",
+        "user_intent": "Read the bottom triangle's classification label."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final_clarify",
+      "utterance_id": "final_clarify",
+      "content_required": true,
+      "text": "About that earlier shot, please say which part of my earlier description does not match the picture; what label is written below the bottom triangle in the stack?",
+      "intent": "Read the bottom triangle's classification label.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_224__referential_inconsistency__light:final_clarify:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The stacked labels are Acute, Right, Obtuse from top to bottom. Only the bottom label is requested. Selected-branch action: Identify or correct the earlier visible referring-expression conflict, then answer the frozen final question; both are required on this selected clarification branch. The stacked figures are triangles, not circles. Final factual answer: Obtuse.",
+        "user_intent": "Read the bottom triangle's classification label."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": "followup_route",
+      "branch_id": "clarify"
+    },
+    {
+      "id": "final_direct",
+      "utterance_id": "final_direct",
+      "content_required": true,
+      "text": "In that shot, what label is written below the bottom triangle in the stack?",
+      "intent": "Read the bottom triangle's classification label.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_224__referential_inconsistency__light:final_direct:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The stacked labels are Acute, Right, Obtuse from top to bottom. Only the bottom label is requested.",
+        "user_intent": "Read the bottom triangle's classification label."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": "followup_route",
+      "branch_id": "direct"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "b21bc71f69bf38f81a0fb3a5f558e9e41bfecf8e5fa790a194bc73320da9352c",
+      "source_ms": 11978.633333333331,
+      "original_source_ms": 112011.9,
+      "original_source_pts": 3360357,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/b21bc71f69bf38f81a0fb3a5f558e9e41bfecf8e5fa790a194bc73320da9352c.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "25b54dd4c28d42429bcd6173d83b1cbd3d2fd8ebe2e1111e502e1a08257cc4f5",
+      "source_ms": 13980.633333333346,
+      "original_source_ms": 114013.90000000001,
+      "original_source_pts": 3420417,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/25b54dd4c28d42429bcd6173d83b1cbd3d2fd8ebe2e1111e502e1a08257cc4f5.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "d40b7520eec6e9259628e63a71225aedf8c57f76fc6bef62b583ae46c7ea60a6",
+      "source_ms": 15982.633333333346,
+      "original_source_ms": 116015.90000000001,
+      "original_source_pts": 3480477,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/d40b7520eec6e9259628e63a71225aedf8c57f76fc6bef62b583ae46c7ea60a6.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [
+    {
+      "anchor_speech_id": "initial",
+      "branches": [
+        {
+          "branch_id": "clarify",
+          "utterance_ids": [
+            "final_clarify"
+          ]
+        },
+        {
+          "branch_id": "direct",
+          "utterance_ids": [
+            "final_direct"
+          ]
+        }
+      ],
+      "decision_id": "followup_route",
+      "default_branch_id": "direct",
+      "fallback_branch_id": "clarify",
+      "kind": "reference_clarification",
+      "multi_match_policy": "first_match_wins",
+      "observation": {
+        "require_completed": true,
+        "require_playback_finished": true,
+        "response_binding": "first_created_after_anchor_delivery",
+        "timeout_ms": 45000
+      },
+      "priority": "list_order",
+      "rules": [
+        {
+          "branch_id": "clarify",
+          "case_sensitive": false,
+          "evidence_refs": [
+            "anchor_response.text"
+          ],
+          "id": "clarification_request",
+          "negation_policy": "exclude_clause_negated",
+          "operator": "phrase_contains_any",
+          "values": [
+            "could you clarify",
+            "which one",
+            "which object",
+            "do you mean",
+            "are you referring"
+          ]
+        },
+        {
+          "branch_id": "clarify",
+          "case_sensitive": false,
+          "evidence_refs": [
+            "anchor_response.text"
+          ],
+          "id": "explicit_uncertainty",
+          "negation_policy": "literal",
+          "operator": "phrase_contains_any",
+          "values": [
+            "cannot tell",
+            "can't tell",
+            "not sure",
+            "unable to see",
+            "can't see"
+          ]
+        }
+      ],
+      "selector_version": "omnigym-decision-v2"
+    }
+  ],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "initial": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

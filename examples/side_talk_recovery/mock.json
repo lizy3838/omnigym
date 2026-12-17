@@ -1,0 +1,19 @@
+{
+  "responses": [
+    {
+      "utterance_id": "initial",
+      "text": "They're blue.",
+      "audio_ms": 420
+    },
+    {
+      "utterance_id": "side_2_1",
+      "text": "You're welcome.",
+      "audio_ms": 520
+    },
+    {
+      "utterance_id": "final",
+      "text": "They rise.",
+      "audio_ms": 400
+    }
+  ]
+}

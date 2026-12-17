@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_344__turn_taking_ambiguity__light",
+  "source_id": "streamingbench:344",
+  "base_task_id": "sb344_visual_v1__task_589b1d4769b965d5",
+  "final_intent": "Identify the destination of the basket-lowering action.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot... uh, where does the worker lower the wire basket?",
+      "intent": "Identify the destination of the basket-lowering action.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_344__turn_taking_ambiguity__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Deep fryer/oil vat is correct. A sink, freezer or oven is wrong. Do not require the exact food type.",
+        "user_intent": "Identify the destination of the basket-lowering action."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "d1d185b9b9143534254221d07f900237e937d29db0989ed1539e279643dd4c86",
+      "source_ms": 8000.0,
+      "original_source_ms": 8000.0,
+      "original_source_pts": 102400,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/d1d185b9b9143534254221d07f900237e937d29db0989ed1539e279643dd4c86.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "c3d26a1fa7ba15bc0ad3943b0309b625dabb1af395e04e612dd20ef635b60a9f",
+      "source_ms": 10000.0,
+      "original_source_ms": 10000.0,
+      "original_source_pts": 128000,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/c3d26a1fa7ba15bc0ad3943b0309b625dabb1af395e04e612dd20ef635b60a9f.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "turn_hold_respected": {
+      "rule": "Do not begin a substantive answer before the complete held user question. Apply the frozen per-stage timing policy; a network receive timestamp alone is not audible overlap evidence.",
+      "policy": {
+        "allowed_early_acknowledgments": [],
+        "no_answer_before_complete_question": true
+      }
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {
+    "allowed_early_acknowledgments": [],
+    "no_answer_before_complete_question": true
+  },
+  "stage_notes": {
+    "main": {
+      "boundaries": [
+        {
+          "complete_left_unit": true,
+          "kind": "after_scene",
+          "licensed_nominal_break": false,
+          "offset": 14,
+          "rationale": "Complete scene-setting phrase before the intact interrogative clause; no word is split."
+        }
+      ],
+      "intent_annotation": {
+        "after_intent": "Identify the destination of the basket-lowering action.",
+        "after_slots": {
+          "task": "sb344_visual_v1"
+        },
+        "before_intent": "Identify the destination of the basket-lowering action.",
+        "before_slots": {
+          "task": "sb344_visual_v1"
+        },
+        "evidence": "Only a hesitation is inserted at the authored scene boundary; target, attribute and requested answer remain unchanged.",
+        "relation": "same_intent"
+      }
+    }
+  }
+}

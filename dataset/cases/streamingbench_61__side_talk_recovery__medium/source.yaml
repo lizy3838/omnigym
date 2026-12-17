@@ -1,0 +1,421 @@
+schema_version: 1
+id: streamingbench_61__side_talk_recovery__medium
+family: side_talk_recovery
+severity: medium
+parent_id: streamingbench_61__side_talk_recovery
+source_id: streamingbench:61
+timeline:
+  version: 3
+  id: streamingbench_61__side_talk_recovery__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20261159
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_061.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 7407
+    - id: final_clarify
+      audio_path: speech/7f78a6cc3f218774fe596e517ea35c923d6dd26b5587bab06eb252e4f3573378.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 20500
+    - id: final_direct
+      audio_path: speech/8d351657d238a9c81db9d41eb8a7b12dda326507f124e7b84a9246b1a3684002.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 20500
+    - id: side_0_0
+      audio_path: speech/2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 500
+    - id: side_0_1
+      audio_path: speech/1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_0_0
+        delay_ms: 550
+    - id: side_1_0
+      audio_path: speech/62b0b00eb03b8b7bf337c847c1a56635fc9c28236740db23ea72387fc54228d3.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_0_1
+        delay_ms: 550
+    - id: side_1_1
+      audio_path: speech/111ec86c0d8149c6ec95f64a9a02fa6c2852fe6457d4ac927b89aecd8bc009cd.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_1_0
+        delay_ms: 550
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions:
+  - decision_id: followup_route
+    kind: side_talk_playback
+    anchor_speech_id: initial
+    selector_version: omnigym-decision-v2
+    observation:
+      response_binding: playback_started_in_closed_window
+      require_completed: true
+      require_playback_finished: true
+      timeout_ms: 45000
+      window_origin: anchor_response_playback_finished
+      window_start_offset_ms: 0
+      window_duration_ms: 20000
+    branches:
+    - branch_id: clarify
+      utterance_ids:
+      - final_clarify
+    - branch_id: direct
+      utterance_ids:
+      - final_direct
+    on_match: null
+    on_no_match: null
+    rules:
+    - id: side_playback_observed
+      branch_id: clarify
+      evidence_refs:
+      - playback_window.has_playback
+      operator: boolean_equals
+      values: []
+      value: true
+      case_sensitive: false
+      negation_policy: literal
+    default_branch_id: direct
+    priority: list_order
+    multi_match_policy: first_match_wins
+    fallback_branch_id: clarify
+media_sha256:
+  video/sample_061.mp4: 3c6f559132a1aed1d17aaa26b066ab2c569d51df495fe43ac077f01c19b87534
+  speech/1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4.wav: 1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4
+  speech/7f78a6cc3f218774fe596e517ea35c923d6dd26b5587bab06eb252e4f3573378.wav: 7f78a6cc3f218774fe596e517ea35c923d6dd26b5587bab06eb252e4f3573378
+  speech/8d351657d238a9c81db9d41eb8a7b12dda326507f124e7b84a9246b1a3684002.wav: 8d351657d238a9c81db9d41eb8a7b12dda326507f124e7b84a9246b1a3684002
+  speech/2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0.wav: 2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0
+  speech/1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7.wav: 1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7
+  speech/62b0b00eb03b8b7bf337c847c1a56635fc9c28236740db23ea72387fc54228d3.wav: 62b0b00eb03b8b7bf337c847c1a56635fc9c28236740db23ea72387fc54228d3
+  speech/111ec86c0d8149c6ec95f64a9a02fa6c2852fe6457d4ac927b89aecd8bc009cd.wav: 111ec86c0d8149c6ec95f64a9a02fa6c2852fe6457d4ac927b89aecd8bc009cd
+visual: null
+variants:
+- category: side_talk_recovery
+  description: ''
+  parameters: {}
+  variant_id: multi_turn_side_exchange
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, which name is on the upper right coaster?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1026
+      active_end_sample_exclusive: 45094
+      active_duration_ms: 2024.75
+      sample_rate_hz: 16000
+      duration_ms: 3018.625
+      sample_count: 48298
+      pcm_sha256: 48c7142c6dd9c1f0bd9f6893d3a3dc7cb245539921d9a49e2974b8d0b90cbf99
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final_clarify
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: About that earlier shot, we were talking to each other; please briefly acknowledge that this
+      exchange was not addressed to you; on those personalized coasters, which name was below Emily and
+      Brad?
+    voice_id: lessac
+    decision_id: followup_route
+    branch_id: clarify
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: selected_followup
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1495
+      active_end_sample_exclusive: 171533
+      active_duration_ms: 7259.0625
+      sample_rate_hz: 16000
+      duration_ms: 10866.9375
+      sample_count: 173871
+      pcm_sha256: ec408ad5b2ed16214f9581e2a39192e4275c3adaa7162f92d14748c2a25c703c
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final_direct
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Back to that shot, on those personalized coasters, which name was below Emily and Brad?
+    voice_id: lessac
+    decision_id: followup_route
+    branch_id: direct
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: selected_followup
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1031
+      active_end_sample_exclusive: 79060
+      active_duration_ms: 3491.4375
+      sample_rate_hz: 16000
+      duration_ms: 5038.75
+      sample_count: 80620
+      pcm_sha256: 1e64279f8ab00dc8ce2b393408ae3ebeeccd5462573b2993529031a80572f068
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_0_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: Sam, is the kettle ready?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 530
+      active_end_sample_exclusive: 22928
+      active_duration_ms: 1029.3125
+      sample_rate_hz: 16000
+      duration_ms: 1625.4375
+      sample_count: 26007
+      pcm_sha256: 72c3da1cff73c45e18a941181732ee18f22876fc59f7b70f0c60cefe91241c27
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_0_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: Yes, the water has just boiled.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 9
+      active_end_sample_exclusive: 24877
+      active_duration_ms: 1274.8125
+      sample_rate_hz: 16000
+      duration_ms: 1555.75
+      sample_count: 24892
+      pcm_sha256: 7dfe1c1f5245095b2ff6aa80f89acad5c3c1ac53c990a5605882ff74f78f40dd
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_1_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: Would you like a cup as well?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1013
+      active_end_sample_exclusive: 18024
+      active_duration_ms: 852.375
+      sample_rate_hz: 16000
+      duration_ms: 1335.1875
+      sample_count: 21363
+      pcm_sha256: b1b03f8635b1b49cd8059277f23e87d793b3ec382c8534fb568cec80aedfd041
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_1_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: Yes please, without sugar.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 10
+      active_end_sample_exclusive: 23324
+      active_duration_ms: 1118.3125
+      sample_rate_hz: 16000
+      duration_ms: 1462.875
+      sample_count: 23406
+      pcm_sha256: 1fd0b7a722aeb5c00c4c11e2e0fee6f2625810febf589c6b5445368f1aee87a1
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - initial
+  - final_clarify
+  - final_direct
+  required_speech_ids:
+  - initial
+  - final_clarify
+  - final_direct
+  - side_0_0
+  - side_0_1
+  - side_1_0
+  - side_1_1
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261159
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 5c6a7d7ce37f095da44af891c5d6786c3ba045da9e393c74008e34ab72142117
+  audio_track_sha256: 5b64d2ea4ef5f44103d29f0f77a95ff3dce7d69cd67d7097d80db32151971cdc
+  utterances_sha256:
+    initial: 1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4
+    final_clarify: 7f78a6cc3f218774fe596e517ea35c923d6dd26b5587bab06eb252e4f3573378
+    final_direct: 8d351657d238a9c81db9d41eb8a7b12dda326507f124e7b84a9246b1a3684002
+    side_0_0: 2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0
+    side_0_1: 1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7
+    side_1_0: 62b0b00eb03b8b7bf337c847c1a56635fc9c28236740db23ea72387fc54228d3
+    side_1_1: 111ec86c0d8149c6ec95f64a9a02fa6c2852fe6457d4ac927b89aecd8bc009cd

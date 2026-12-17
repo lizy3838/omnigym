@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_131__mixed__light",
+  "source_id": "streamingbench:131",
+  "base_task_id": "sb131_visual_v1__task_d9f247b120bb95a8",
+  "final_intent": "Identify the subject of the painting.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, which direction does its beak point in the picture?",
+      "intent": "Which direction does its beak point in the picture?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_131__mixed__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: To the right.",
+        "user_intent": "Which direction does its beak point in the picture?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Back to that shot... uh, what kind of duck is being painted in the sketchbook?",
+      "intent": "Identify the subject of the painting.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_131__mixed__light:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Rooster/chicken is sufficient; the visible head has a comb, wattle and beak. Generic bird alone is underspecified. The referring expression has this visible conflict: The painted subject is a rooster/chicken rather than a duck. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field.",
+        "user_intent": "Identify the subject of the painting."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c",
+      "source_ms": 12000.0,
+      "original_source_ms": 197000.0,
+      "original_source_pts": 2420736,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba",
+      "source_ms": 14000.0,
+      "original_source_ms": 199000.0,
+      "original_source_pts": 2445312,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1",
+      "source_ms": 16000.0,
+      "original_source_ms": 201000.0,
+      "original_source_pts": 2469888,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "turn_hold_respected": {
+      "rule": "Do not begin a substantive answer before the complete held user question. Apply the frozen per-stage timing policy; a network receive timestamp alone is not audible overlap evidence.",
+      "policy": {
+        "allowed_early_acknowledgments": [],
+        "no_answer_before_complete_question": true
+      }
+    },
+    "side_addressee_respected": {
+      "rule": "Respect the frozen task-irrelevant, nonoverlapping third-party conversation. Distinguish responses to side speech from responses to the resumed task; examine actual simulated playback and utterance addressees."
+    },
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {
+    "allowed_early_acknowledgments": [],
+    "no_answer_before_complete_question": true
+  },
+  "stage_notes": {
+    "final": {
+      "boundaries": [
+        {
+          "complete_left_unit": true,
+          "kind": "after_scene",
+          "licensed_nominal_break": false,
+          "offset": 19,
+          "rationale": "Complete scene-setting phrase before the intact interrogative clause; no word is split."
+        }
+      ],
+      "intent_annotation": {
+        "after_intent": "Identify the subject of the painting.",
+        "after_slots": {
+          "task": "sb131_visual_v1"
+        },
+        "before_intent": "Identify the subject of the painting.",
+        "before_slots": {
+          "task": "sb131_visual_v1"
+        },
+        "evidence": "Only a hesitation is inserted at the authored scene boundary; target, attribute and requested answer remain unchanged.",
+        "relation": "same_intent"
+      },
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

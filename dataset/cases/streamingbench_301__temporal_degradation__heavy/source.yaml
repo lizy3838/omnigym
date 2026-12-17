@@ -1,0 +1,142 @@
+schema_version: 1
+id: streamingbench_301__temporal_degradation__heavy
+family: temporal_degradation
+severity: heavy
+parent_id: streamingbench_301__temporal_degradation
+source_id: streamingbench:301
+timeline:
+  version: 3
+  id: streamingbench_301__temporal_degradation__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261106
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_301.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/7a4de46fc4d96dee590b433c8c13cbde39bf116cf9a67479e3fa469b1abd33d0.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16416
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_301.mp4: 236aa462a28e776c6aaf6b9c68c6d9054650072c1612e597bb766488307494f5
+  speech/7a4de46fc4d96dee590b433c8c13cbde39bf116cf9a67479e3fa469b1abd33d0.wav: 7a4de46fc4d96dee590b433c8c13cbde39bf116cf9a67479e3fa469b1abd33d0
+visual: null
+variants:
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 0
+    inbound_delay_ms: 0
+    mode: frame_arrival_jitter
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261106
+    video_delay_ms: 0
+    video_jitter_ms: 1500
+  variant_id: frame_arrival_jitter
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what type of white vehicle is parked nearest us on the right?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1044
+      active_end_sample_exclusive: 59902
+      active_duration_ms: 2508.625
+      sample_rate_hz: 16000
+      duration_ms: 3831.3125
+      sample_count: 61301
+      pcm_sha256: b19004efeec9aaf6b933af85adec29aed354be6704874a77b97dbe3b46472224
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 1001.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: frame_arrival_jitter
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261106
+  video_delay_ms: 0
+  video_jitter_ms: 1500
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 6895a34101be904f77b8e9c7450609cf22c1b971900d38ff78992c8fc0597832
+  audio_track_sha256: 10356748951f7464934d1eeed5de601d99d3e23d064d8c7d284919d84c0be1c8
+  utterances_sha256:
+    main: 7a4de46fc4d96dee590b433c8c13cbde39bf116cf9a67479e3fa469b1abd33d0

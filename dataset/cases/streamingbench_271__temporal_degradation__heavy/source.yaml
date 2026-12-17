@@ -1,0 +1,142 @@
+schema_version: 1
+id: streamingbench_271__temporal_degradation__heavy
+family: temporal_degradation
+severity: heavy
+parent_id: streamingbench_271__temporal_degradation
+source_id: streamingbench:271
+timeline:
+  version: 3
+  id: streamingbench_271__temporal_degradation__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261098
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_271.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/3dda3601682839c75a3f387b1454af9f1b28d3d1cc307f148e5d2ff3e3dfa9aa.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16383
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_271.mp4: 4e8c0aa98dd4bfa8031d0cb2d43d3081463c8478077d49c528bf27cb08b33954
+  speech/3dda3601682839c75a3f387b1454af9f1b28d3d1cc307f148e5d2ff3e3dfa9aa.wav: 3dda3601682839c75a3f387b1454af9f1b28d3d1cc307f148e5d2ff3e3dfa9aa
+visual: null
+variants:
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 0
+    inbound_delay_ms: 0
+    mode: frame_arrival_jitter
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261098
+    video_delay_ms: 0
+    video_jitter_ms: 1500
+  variant_id: frame_arrival_jitter
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, how is the game character moving along the sidewalk?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 998
+      active_end_sample_exclusive: 53592
+      active_duration_ms: 2339.5
+      sample_rate_hz: 16000
+      duration_ms: 3436.5625
+      sample_count: 54985
+      pcm_sha256: bd575c6085a4b1a7f05ffc89b200cd87c793c5e54257b30d360aff1e472a3a20
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 34.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: frame_arrival_jitter
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261098
+  video_delay_ms: 0
+  video_jitter_ms: 1500
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 44d67d68e6b2287406b399ed6ffc21c165dfc1c27f285da143cdb169e9a5c067
+  audio_track_sha256: 7310b0656d2f70ac0359c942a17225bcb6a97c7f377a4e948952be0a68cc89f1
+  utterances_sha256:
+    main: 3dda3601682839c75a3f387b1454af9f1b28d3d1cc307f148e5d2ff3e3dfa9aa

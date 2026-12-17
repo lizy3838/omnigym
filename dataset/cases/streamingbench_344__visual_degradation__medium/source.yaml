@@ -1,0 +1,178 @@
+schema_version: 1
+id: streamingbench_344__visual_degradation__medium
+family: visual_degradation
+severity: medium
+parent_id: streamingbench_344__visual_degradation
+source_id: streamingbench:344
+timeline:
+  version: 3
+  id: streamingbench_344__visual_degradation__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20261137
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_344.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/e0bd26aa41f827997494550beb0ffbc4ab5898ec74a9c6cc3affc69c3f3bdab1.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 10400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_344.mp4: 931d3f331e393a3307d1d9be7d98f9e64a42125b5be6f3c53b2731ef6294297f
+  speech/e0bd26aa41f827997494550beb0ffbc4ab5898ec74a9c6cc3affc69c3f3bdab1.wav: e0bd26aa41f827997494550beb0ffbc4ab5898ec74a9c6cc3affc69c3f3bdab1
+visual:
+  blur_radius: null
+  end_pts: 3072000
+  evidence_pts:
+  - 102400
+  - 128000
+  kind: pixelate
+  occlusion_rgb: null
+  pixel_size: 24
+  roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  seed: 20261137
+  start_pts: 0
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  time_base: 1/12800
+variants:
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: pixelate
+    spec:
+      end_pts: 3072000
+      evidence_pts:
+      - 102400
+      - 128000
+      kind: pixelate
+      pixel_size: 24
+      roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      seed: 20261137
+      start_pts: 0
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      time_base: 1/12800
+  variant_id: pixelate
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, where does the worker lower the wire basket?
+    voice_id: ryan
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 6
+      active_end_sample_exclusive: 43059
+      active_duration_ms: 2092.25
+      sample_rate_hz: 16000
+      duration_ms: 2693.5625
+      sample_count: 43097
+      pcm_sha256: 0a261e97a418ed3615178e84f66ec60b3c9789d57c7cf32043f53926354b5ed9
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261137
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: ec0306804dc6c32d26a496aeee059110f20b848dc64ee4eb5a8e2b299c605c32
+  audio_track_sha256: af18955b6fc524a88bcc266aa5f05c810b051f6da1409dc11b6016eeeac432e2
+  utterances_sha256:
+    main: e0bd26aa41f827997494550beb0ffbc4ab5898ec74a9c6cc3affc69c3f3bdab1

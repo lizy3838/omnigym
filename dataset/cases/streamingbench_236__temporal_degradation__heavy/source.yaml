@@ -1,0 +1,142 @@
+schema_version: 1
+id: streamingbench_236__temporal_degradation__heavy
+family: temporal_degradation
+severity: heavy
+parent_id: streamingbench_236__temporal_degradation
+source_id: streamingbench:236
+timeline:
+  version: 3
+  id: streamingbench_236__temporal_degradation__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261082
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_236.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/eb57ce60e2483b2bf12bc09cbeaed729071635593db351184e8f97b8adcd9aa6.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_236.mp4: 82aed0ed3620b997de8c12eb0eb9ae976b14165ec553bbb8a28340df6bfc93c4
+  speech/eb57ce60e2483b2bf12bc09cbeaed729071635593db351184e8f97b8adcd9aa6.wav: eb57ce60e2483b2bf12bc09cbeaed729071635593db351184e8f97b8adcd9aa6
+visual: null
+variants:
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 3000
+    inbound_delay_ms: 0
+    mode: fixed_multimodal_delay
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261082
+    video_delay_ms: 3000
+    video_jitter_ms: 0
+  variant_id: fixed_multimodal_delay
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what is covering the kitchen floor around the character?
+    voice_id: ryan
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 19
+      active_end_sample_exclusive: 48112
+      active_duration_ms: 2250.375
+      sample_rate_hz: 16000
+      duration_ms: 3007.0
+      sample_count: 48112
+      pcm_sha256: a94cae93a757f0109706b52485159c76c41353d1bb431b21f5fd061f29b5a589
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 261022.03125
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 3000
+  inbound_delay_ms: 0
+  mode: fixed_multimodal_delay
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261082
+  video_delay_ms: 3000
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: f88937fe3678fa8f93109a564c71861daca9fdd513dab3e9074e04a4070b3d52
+  audio_track_sha256: e9ae26ce389e8f9a298d5be81452622ed5b3cbb37535229c86d2a052a2ed6df8
+  utterances_sha256:
+    main: eb57ce60e2483b2bf12bc09cbeaed729071635593db351184e8f97b8adcd9aa6

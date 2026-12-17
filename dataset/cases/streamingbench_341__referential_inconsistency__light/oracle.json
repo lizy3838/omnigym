@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_341__referential_inconsistency__light",
+  "source_id": "streamingbench:341",
+  "base_task_id": "sb341_visual_v2__task_798d7f35cf7a8298",
+  "final_intent": "Identify the wrapping material visible around the item as paper.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what is the worker in black gloves wrapping the item in?",
+      "intent": "Identify the wrapping material visible around the item as paper.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_341__referential_inconsistency__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Paper wrapper is sufficient; yellow printed paper is a correct elaboration. Foil, a plastic bag or a rigid box is wrong. Do not require identification of the obscured contents. The referring expression has this visible conflict: The visible gloves are clear/transparent, not black. The item contents are occluded, so no food-versus-drink claim is used. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field.",
+        "user_intent": "Identify the wrapping material visible around the item as paper."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "e9a5a540d55b2439cde66a41af6404deac6380d7f2b58b6984f570949d5b5360",
+      "source_ms": 10010.0,
+      "original_source_ms": 10010.0,
+      "original_source_pts": 600600,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e9a5a540d55b2439cde66a41af6404deac6380d7f2b58b6984f570949d5b5360.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "e81329ced96be396b5836dda19f977b849a501c7d185d28054b4673885dc0136",
+      "source_ms": 12012.0,
+      "original_source_ms": 12012.0,
+      "original_source_pts": 720720,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e81329ced96be396b5836dda19f977b849a501c7d185d28054b4673885dc0136.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "main": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

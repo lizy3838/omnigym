@@ -1,0 +1,16 @@
+{
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "interaction_check_ids": [],
+  "interruptions": [],
+  "stage_ids": [
+    "main"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_171__visual_degradation__light",
+  "source_id": "streamingbench:171",
+  "group": "visual_degradation",
+  "severity": "light",
+  "kind": "distractor"
+}

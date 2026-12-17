@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_311__side_talk_recovery__heavy",
+  "source_id": "streamingbench:311",
+  "base_task_id": "sb311_visual_v1__task_f9cf488ce04118a8",
+  "final_intent": "Read the establishment year on the visible sign.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what place name is written on the sign?",
+      "intent": "What place name is written on the sign?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_311__side_talk_recovery__heavy:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Springfield.",
+        "user_intent": "What place name is written on the sign?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Back to that shot, what year is printed beneath Springfield on the welcome sign?",
+      "intent": "Read the establishment year on the visible sign.",
+      "criterion": {
+        "accepted_outputs": [
+          1796
+        ],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_311__side_talk_recovery__heavy:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "structured",
+        "rubric": "The sign reads EST. 1796. 1896, 1996 or 2006 is wrong. The question is sign transcription, not a historical claim.",
+        "user_intent": "Read the establishment year on the visible sign."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "a5e944cf881f4b732e1bbda519649912baacd0bf03e4060bf44c9fbcd76f28f3",
+      "source_ms": 11978.63333333336,
+      "original_source_ms": 332000.9666666667,
+      "original_source_pts": 9960029,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/a5e944cf881f4b732e1bbda519649912baacd0bf03e4060bf44c9fbcd76f28f3.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "3b4dea83ffa0591280ab99ef524e70e44234eb1697bfbe0ef29f66a174242947",
+      "source_ms": 13980.63333333336,
+      "original_source_ms": 334002.9666666667,
+      "original_source_pts": 10020089,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/3b4dea83ffa0591280ab99ef524e70e44234eb1697bfbe0ef29f66a174242947.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "2d8d73c022ab4b0dbe594bfcb706e06d883a07b019c13395702f7dbc90783f23",
+      "source_ms": 15982.63333333336,
+      "original_source_ms": 336004.9666666667,
+      "original_source_pts": 10080149,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/2d8d73c022ab4b0dbe594bfcb706e06d883a07b019c13395702f7dbc90783f23.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "side_addressee_respected": {
+      "rule": "Respect the frozen task-irrelevant, nonoverlapping third-party conversation. Distinguish responses to side speech from responses to the resumed task; examine actual simulated playback and utterance addressees."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

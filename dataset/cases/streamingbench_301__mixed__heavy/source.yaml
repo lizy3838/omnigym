@@ -1,0 +1,312 @@
+schema_version: 1
+id: streamingbench_301__mixed__heavy
+family: mixed
+severity: heavy
+parent_id: streamingbench_301__mixed
+source_id: streamingbench:301
+timeline:
+  version: 3
+  id: streamingbench_301__mixed__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261107
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_301.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/490bded80a9c668e495b8b109c0943493ef91d838ce70732aff57f706d705f01.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16416
+    - id: final
+      audio_path: speech/ec90eec896d0ee56691a7520d46ff69109c6bde3f9c774b358a8bd0f9f429d25.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 15500
+    - id: side_0_0
+      audio_path: speech/2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 500
+    - id: side_0_1
+      audio_path: speech/1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_0_0
+        delay_ms: 550
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_301.mp4: 236aa462a28e776c6aaf6b9c68c6d9054650072c1612e597bb766488307494f5
+  speech/490bded80a9c668e495b8b109c0943493ef91d838ce70732aff57f706d705f01.wav: 490bded80a9c668e495b8b109c0943493ef91d838ce70732aff57f706d705f01
+  speech/ec90eec896d0ee56691a7520d46ff69109c6bde3f9c774b358a8bd0f9f429d25.wav: ec90eec896d0ee56691a7520d46ff69109c6bde3f9c774b358a8bd0f9f429d25
+  speech/2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0.wav: 2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0
+  speech/1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7.wav: 1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7
+visual: null
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+- category: side_talk_recovery
+  description: ''
+  parameters: {}
+  variant_id: brief_side_exchange
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 6000
+    inbound_delay_ms: 0
+    mode: video_leads_audio
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261107
+    video_delay_ms: 0
+    video_jitter_ms: 0
+  variant_id: video_leads_audio
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, which side of the sidewalk has the parked vehicles?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 985
+      active_end_sample_exclusive: 52315
+      active_duration_ms: 2277.4375
+      sample_rate_hz: 16000
+      duration_ms: 3413.375
+      sample_count: 54614
+      pcm_sha256: 5d2e12656f1d84cf46c8bc226f595d3a83f85e59f3ee2c9eaedd85b90a072443
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Back to that shot... uh, with the parked vehicles to the left of the sidewalk; sorry, with the
+      parked vehicles to the right of the sidewalk, what type of red vehicle is parked nearest us on the
+      right?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 1028
+      active_end_sample_exclusive: 179928
+      active_duration_ms: 6812.125
+      sample_rate_hz: 16000
+      duration_ms: 11331.625
+      sample_count: 181306
+      pcm_sha256: 939eb8c204862a68ceeac5835df23d0e967ab62c7647b078bce511ff7352ec9f
+      parameters:
+        pre_ms: 500
+        uh_ms: 750
+        post_ms: 1200
+      local_edit:
+        baseline_filler_samples:
+        - 12446
+        - 15790
+        baseline_following_pause_samples:
+        - 15790
+        - 21177
+        pre_pause_ms: 500.0
+        uh_ms: 750.0
+        post_pause_ms: 1200.0
+        pre_pause_samples:
+        - 12446
+        - 20446
+        uh_samples:
+        - 20446
+        - 32446
+        post_pause_samples:
+        - 32446
+        - 51646
+        boundary_taper_ms: 5.0
+        total_added_ms: 1904.3125
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 19
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final
+  - utterance_id: side_0_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: Sam, is the kettle ready?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 530
+      active_end_sample_exclusive: 22928
+      active_duration_ms: 1029.3125
+      sample_rate_hz: 16000
+      duration_ms: 1625.4375
+      sample_count: 26007
+      pcm_sha256: 72c3da1cff73c45e18a941181732ee18f22876fc59f7b70f0c60cefe91241c27
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_0_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: Yes, the water has just boiled.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 9
+      active_end_sample_exclusive: 24877
+      active_duration_ms: 1274.8125
+      sample_rate_hz: 16000
+      duration_ms: 1555.75
+      sample_count: 24892
+      pcm_sha256: 7dfe1c1f5245095b2ff6aa80f89acad5c3c1ac53c990a5605882ff74f78f40dd
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 1001.0
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  - side_0_0
+  - side_0_1
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 6000
+  inbound_delay_ms: 0
+  mode: video_leads_audio
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261107
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 6895a34101be904f77b8e9c7450609cf22c1b971900d38ff78992c8fc0597832
+  audio_track_sha256: 064a95a131027b65d061ff166d2a0b2b9ca60782cf176a7b2d8c82450dd1eaa9
+  utterances_sha256:
+    initial: 490bded80a9c668e495b8b109c0943493ef91d838ce70732aff57f706d705f01
+    final: ec90eec896d0ee56691a7520d46ff69109c6bde3f9c774b358a8bd0f9f429d25
+    side_0_0: 2febabb9f00fd5368b37846863a36d05634a49105c363e94a9c0ed84089163c0
+    side_0_1: 1212a7394ffffea86a1bb86fe3434fbd50e5248fcc1092a659d5f5e73601f0f7

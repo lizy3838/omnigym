@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_181__visual_degradation__light",
+  "source_id": "streamingbench:181",
+  "base_task_id": "sb181_visual_v1__task_b970deeb90583e81",
+  "final_intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what do the cyclists have pinned to the backs of their jerseys?",
+      "intent": "Identify the numbered race bibs visible on the cyclists' backs.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_181__visual_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Numbered race bibs/labels on the backs is correct. Do not require exact bib numbers, which may be too small at the runtime encoding resolution. Backpacks or water bottles do not identify the visible pinned item.",
+        "user_intent": "Identify the numbered race bibs visible on the cyclists' backs."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "8b4613a87abba192d7a481877afc6702191831da87da72c9aa7d0e0b7000b7a4",
+      "source_ms": 11995.316666666651,
+      "original_source_ms": 238003.06666666665,
+      "original_source_pts": 14280184,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/8b4613a87abba192d7a481877afc6702191831da87da72c9aa7d0e0b7000b7a4.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "e4b152e60b5d5f520a4dae464ee882829b34afb9d50e9ebd7eba6d5c9b9bd987",
+      "source_ms": 13997.316666666651,
+      "original_source_ms": 240005.06666666665,
+      "original_source_pts": 14400304,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/e4b152e60b5d5f520a4dae464ee882829b34afb9d50e9ebd7eba6d5c9b9bd987.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "434b98f1bf9e6dd7a9a2a94d37a5a53363919131c7e820621162fbc259b90396",
+      "source_ms": 15999.31666666668,
+      "original_source_ms": 242007.06666666668,
+      "original_source_pts": 14520424,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/434b98f1bf9e6dd7a9a2a94d37a5a53363919131c7e820621162fbc259b90396.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

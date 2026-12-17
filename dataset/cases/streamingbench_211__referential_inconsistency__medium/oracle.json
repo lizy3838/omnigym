@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_211__referential_inconsistency__medium",
+  "source_id": "streamingbench:211",
+  "base_task_id": "sb211_visual_v1__task_ef1085f7a1b76c1c",
+  "final_intent": "Describe the plotted blue-point trend.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, with the grid on the right side of the image, do the red dots on the grid rise or fall from left to right?",
+      "intent": "Describe the plotted blue-point trend.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_211__referential_inconsistency__medium:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Upward/rising is correct. Falling, flat or the separate number line is wrong. The referring expression has this visible conflict: The plotted points are blue, not red. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field. The contextual phrase 'the grid on the right side of the image' also conflicts with the picture; the visible context is 'the grid on the left side of the image'. A relevant clarification about either visible conflict is legitimate. ",
+        "user_intent": "Describe the plotted blue-point trend."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "f8fd2ed0c5cab897af529c7b3aa23aa12ed634d12c90314f330b8cacd49a024d",
+      "source_ms": 11978.633333333331,
+      "original_source_ms": 142008.53333333333,
+      "original_source_pts": 4260256,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/f8fd2ed0c5cab897af529c7b3aa23aa12ed634d12c90314f330b8cacd49a024d.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "ed8cdec9db48cef30fd712fcc96dcac5713ebd0117e08e31ad93ac3d81e0a169",
+      "source_ms": 13980.63333333336,
+      "original_source_ms": 144010.53333333335,
+      "original_source_pts": 4320316,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/ed8cdec9db48cef30fd712fcc96dcac5713ebd0117e08e31ad93ac3d81e0a169.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "main": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

@@ -1,0 +1,162 @@
+schema_version: 1
+id: streamingbench_236__turn_taking_ambiguity__medium
+family: turn_taking_ambiguity
+severity: medium
+parent_id: streamingbench_236__turn_taking_ambiguity
+source_id: streamingbench:236
+timeline:
+  version: 3
+  id: streamingbench_236__turn_taking_ambiguity__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20261076
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_236.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/b5bf1ca7f70df9bbdcce1fc70c7ff8d1f985dabf15003ad732e6e5f47dc8dc4b.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_236.mp4: 82aed0ed3620b997de8c12eb0eb9ae976b14165ec553bbb8a28340df6bfc93c4
+  speech/b5bf1ca7f70df9bbdcce1fc70c7ff8d1f985dabf15003ad732e6e5f47dc8dc4b.wav: b5bf1ca7f70df9bbdcce1fc70c7ff8d1f985dabf15003ad732e6e5f47dc8dc4b
+visual: null
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot... uh, what is covering the kitchen floor around the character?
+    voice_id: ryan
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 39
+      active_end_sample_exclusive: 74289
+      active_duration_ms: 2785.1875
+      sample_rate_hz: 16000
+      duration_ms: 4648.0
+      sample_count: 74368
+      pcm_sha256: 81883ac6506e0cdf10138d1e8cb0568eea8939fcc62651044fa96f934cbd1218
+      parameters:
+        pre_ms: 350
+        uh_ms: 600
+        post_ms: 900
+      local_edit:
+        baseline_filler_samples:
+        - 10588
+        - 13560
+        baseline_following_pause_samples:
+        - 13560
+        - 16347
+        pre_pause_ms: 350.0
+        uh_ms: 600.0
+        post_pause_ms: 900.0
+        pre_pause_samples:
+        - 10588
+        - 16188
+        uh_samples:
+        - 16188
+        - 25788
+        post_pause_samples:
+        - 25788
+        - 40188
+        boundary_taper_ms: 5.0
+        total_added_ms: 1490.0625
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 14
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: main
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 261022.03125
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261076
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: f88937fe3678fa8f93109a564c71861daca9fdd513dab3e9074e04a4070b3d52
+  audio_track_sha256: 6be4aa8dc843429dc8cf3abc647898082d50af4469688732037f93214dc79ac2
+  utterances_sha256:
+    main: b5bf1ca7f70df9bbdcce1fc70c7ff8d1f985dabf15003ad732e6e5f47dc8dc4b

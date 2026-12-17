@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_217__mixed__heavy",
+  "source_id": "streamingbench:217",
+  "base_task_id": "sb217_visual_v2__task_53c84e467a56c9cd",
+  "final_intent": "Read the displayed median label.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, with the list containing five values; sorry, with the list containing four values, what median value is displayed below the list of numbers?",
+      "intent": "Read the displayed median label.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_217__mixed__heavy:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Must identify displayed value 2.5; saying only median or middle is insufficient. It is a read-the-graphic task, not a prediction about the teacher. The referring expression has this visible conflict: The displayed median 2.5 is above the list, not below it. The earlier mean-versus-median distinction was numerically ambiguous because both equal 2.5 for this list. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field. The contextual phrase 'the list containing five values' also conflicts with the picture; the visible context is 'the list containing four values'. The speaker has already corrected that contextual detail within this utterance; do not treat the correction as a new task.  Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: 2.5, two point five, or two and a half.",
+        "user_intent": "Read the displayed median label."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "66ac41dc77091025574aa10061148008033281bdf8ca7a2e5559d46030517764",
+      "source_ms": 17984.633333333302,
+      "original_source_ms": 438004.23333333334,
+      "original_source_pts": 13140127,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/66ac41dc77091025574aa10061148008033281bdf8ca7a2e5559d46030517764.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "0ed2065e68c9e09f7195a3caca9bfb321b13cd994abbc2533a3e2dee9e0444da",
+      "source_ms": 19986.633333333302,
+      "original_source_ms": 440006.23333333334,
+      "original_source_pts": 13200187,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/0ed2065e68c9e09f7195a3caca9bfb321b13cd994abbc2533a3e2dee9e0444da.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "c19b5f1410f0b4cbb1c3e2b683d7142c13d3fabaa9ebe7c1f759a66e05b3a8e1",
+      "source_ms": 21988.633333333302,
+      "original_source_ms": 442008.23333333334,
+      "original_source_pts": 13260247,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/c19b5f1410f0b4cbb1c3e2b683d7142c13d3fabaa9ebe7c1f759a66e05b3a8e1.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "main": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

@@ -1,0 +1,218 @@
+schema_version: 1
+id: streamingbench_222__intent_evolution__heavy
+family: intent_evolution
+severity: heavy
+parent_id: streamingbench_222__intent_evolution
+source_id: streamingbench:222
+timeline:
+  version: 3
+  id: streamingbench_222__intent_evolution__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261045
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_222.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/6f8891fb6f6e47b3455371516b1901c63ef533324f6ae862dbc7b5df88ef9e43.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14414
+    - id: temporary
+      audio_path: speech/79d806b29100f8c2043f3ff62cd71201dd1be3f88ab55b752b0c616a2fda8cb9.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    - id: final
+      audio_path: speech/bd7127f53d22e7e3595b96ee8961588c7556da30a34356e05a0019df6e1991fc.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_started
+        after_speech_id: temporary
+        require_completed: false
+        delay_ms: 350
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_222.mp4: e90317bb5cba48e8ecfba11ec329d76d7b18652f528c0fd2a7f6584bdd65187c
+  speech/6f8891fb6f6e47b3455371516b1901c63ef533324f6ae862dbc7b5df88ef9e43.wav: 6f8891fb6f6e47b3455371516b1901c63ef533324f6ae862dbc7b5df88ef9e43
+  speech/79d806b29100f8c2043f3ff62cd71201dd1be3f88ab55b752b0c616a2fda8cb9.wav: 79d806b29100f8c2043f3ff62cd71201dd1be3f88ab55b752b0c616a2fda8cb9
+  speech/bd7127f53d22e7e3595b96ee8961588c7556da30a34356e05a0019df6e1991fc.wav: bd7127f53d22e7e3595b96ee8961588c7556da30a34356e05a0019df6e1991fc
+visual: null
+variants:
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: temporary_switch_resume
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what factors are written under the fraction bar on the right?
+    voice_id: ryan
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 45
+      active_end_sample_exclusive: 47684
+      active_duration_ms: 2394.0
+      sample_rate_hz: 16000
+      duration_ms: 2983.8125
+      sample_count: 47741
+      pcm_sha256: 7b88c48f91ca55d6a578b70c551b30bf6ee96da5d156764722c19e654a6f4f7b
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: temporary
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: For a moment, what factors are above that fraction bar?
+    voice_id: ryan
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 32
+      active_end_sample_exclusive: 43973
+      active_duration_ms: 2041.0
+      sample_rate_hz: 16000
+      duration_ms: 2751.5625
+      sample_count: 44025
+      pcm_sha256: ec068afc189b98ee930ead0968d3e7a5a08ad433cbea18ec686804f59d0bd051
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Actually, what factors are written under the fraction bar on the right?
+    voice_id: ryan
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 0
+      active_end_sample_exclusive: 47364
+      active_duration_ms: 2298.5
+      sample_rate_hz: 16000
+      duration_ms: 2960.5625
+      sample_count: 47369
+      pcm_sha256: 95bffa593332f742f4902d5e2e2c2bfcc85803465e6c9e62e71b21f554b7dc80
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids:
+  - temporary
+  mode: continuous_source_1x
+  original_source_start_ms: 141007.53333333333
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - temporary
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261045
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 6be44d9da4c479265701bb87374ae2c2d3f0fba4bf47cd63316426e511839521
+  audio_track_sha256: 54c3e7b9d62933a089207bbb85e9c7cf653222436bd9ce5112db11d00f5c5f1b
+  utterances_sha256:
+    initial: 6f8891fb6f6e47b3455371516b1901c63ef533324f6ae862dbc7b5df88ef9e43
+    temporary: 79d806b29100f8c2043f3ff62cd71201dd1be3f88ab55b752b0c616a2fda8cb9
+    final: bd7127f53d22e7e3595b96ee8961588c7556da30a34356e05a0019df6e1991fc

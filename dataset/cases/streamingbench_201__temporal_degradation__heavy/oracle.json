@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_201__temporal_degradation__heavy",
+  "source_id": "streamingbench:201",
+  "base_task_id": "sb201_visual_v1__task_09c092b51a0df300",
+  "final_intent": "Identify the visible train movement direction.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, which way does the hand push the toy train across the screen?",
+      "intent": "Identify the visible train movement direction.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_201__temporal_degradation__heavy:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The toy shifts right across 10-14s. Left, upward or toward the camera is wrong. Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: To the right.",
+        "user_intent": "Identify the visible train movement direction."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "b19967e9c494f1e043d5990c56cb13583f9d3d5f2dbbc1bd0a31bdf8f2d9b3d4",
+      "source_ms": 10000.0,
+      "original_source_ms": 10000.0,
+      "original_source_pts": 153600,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/b19967e9c494f1e043d5990c56cb13583f9d3d5f2dbbc1bd0a31bdf8f2d9b3d4.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "80a9f037fd673ec32f7f982a38b3c548f85550b913e10b2efcc5d18114e98014",
+      "source_ms": 12000.0,
+      "original_source_ms": 12000.0,
+      "original_source_pts": 184320,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/80a9f037fd673ec32f7f982a38b3c548f85550b913e10b2efcc5d18114e98014.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "9c783f2b1fc04ec41d9c7de2d1d286ea44dd932cfc6c148d72978279702d1a02",
+      "source_ms": 14000.0,
+      "original_source_ms": 14000.0,
+      "original_source_pts": 215040,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/9c783f2b1fc04ec41d9c7de2d1d286ea44dd932cfc6c148d72978279702d1a02.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

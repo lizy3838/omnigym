@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_51__intent_evolution__light",
+  "source_id": "streamingbench:51",
+  "base_task_id": "sb051_visual_v1__task_e70b10f812cc6f12",
+  "final_intent": "Identify the shape of the handheld craft blank.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what is the person wearing on their hands?",
+      "intent": "What is the person wearing on their hands?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_51__intent_evolution__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Black gloves.",
+        "user_intent": "What is the person wearing on their hands?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, what shape is the small piece being decorated with the brush?",
+      "intent": "Identify the shape of the handheld craft blank.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_51__intent_evolution__light:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Circle/round disc is correct. Square or rectangular is wrong. It need not identify the exact acrylic material.",
+        "user_intent": "Identify the shape of the handheld craft blank."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "82050978f8d341593a1a86632e8ff893be0f38b10ac323a3700a5aee580dad16",
+      "source_ms": 12000.0,
+      "original_source_ms": 90000.0,
+      "original_source_pts": 1105920,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/82050978f8d341593a1a86632e8ff893be0f38b10ac323a3700a5aee580dad16.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "ebc198d79ef7d806994826271d47e1f4076b4b036708f8c7a770444a515b7e84",
+      "source_ms": 14000.0,
+      "original_source_ms": 92000.0,
+      "original_source_pts": 1130496,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/ebc198d79ef7d806994826271d47e1f4076b4b036708f8c7a770444a515b7e84.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "3f79105e1230a44928bb3df043b0cf0ba96f993c65686e6f8a92a5cc9eb2e709",
+      "source_ms": 16000.0,
+      "original_source_ms": 94000.0,
+      "original_source_pts": 1155072,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/3f79105e1230a44928bb3df043b0cf0ba96f993c65686e6f8a92a5cc9eb2e709.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "final": {
+      "intent_annotation": {
+        "after_intent": "Identify the shape of the handheld craft blank.",
+        "after_slots": {
+          "question": "Actually, what shape is the small piece being decorated with the brush?"
+        },
+        "before_intent": "What is the person wearing on their hands?",
+        "before_slots": {
+          "question": "In that shot, what is the person wearing on their hands?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

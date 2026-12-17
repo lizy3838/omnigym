@@ -1,0 +1,21 @@
+{
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "interaction_check_ids": [
+    "turn_hold_respected",
+    "side_addressee_respected",
+    "reference_conflict_not_endorsed"
+  ],
+  "interruptions": [],
+  "stage_ids": [
+    "initial",
+    "final"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_224__mixed__light",
+  "source_id": "streamingbench:224",
+  "group": "mixed",
+  "severity": "light",
+  "kind": "distractor"
+}

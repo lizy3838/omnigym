@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_131__referential_inconsistency__light",
+  "source_id": "streamingbench:131",
+  "base_task_id": "sb131_visual_v1__task_3f7895d2c41a6337",
+  "final_intent": "Identify the subject of the painting.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what kind of duck is being painted in the sketchbook?",
+      "intent": "Identify the subject of the painting.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_131__referential_inconsistency__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Rooster/chicken is sufficient; the visible head has a comb, wattle and beak. Generic bird alone is underspecified. The referring expression has this visible conflict: The painted subject is a rooster/chicken rather than a duck. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field.",
+        "user_intent": "Identify the subject of the painting."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c",
+      "source_ms": 12000.0,
+      "original_source_ms": 197000.0,
+      "original_source_pts": 2420736,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/2fa61bb07587050663319972b94cdfd6e1ec5552384ebd8bd699eca4f054550c.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba",
+      "source_ms": 14000.0,
+      "original_source_ms": 199000.0,
+      "original_source_pts": 2445312,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/b94d154dde6dfdb363e724b7d91d693eb7fae8c7666e06ac29ac85ef04312bba.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1",
+      "source_ms": 16000.0,
+      "original_source_ms": 201000.0,
+      "original_source_pts": 2469888,
+      "original_source_time_base": [
+        1,
+        12288
+      ],
+      "path": "evidence/9933cb2fd603a51a3c7b05a0f8977b5644bb0b25a22c557e0916d4a81fc473a1.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "main": {
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

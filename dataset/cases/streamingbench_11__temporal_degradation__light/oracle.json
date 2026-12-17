@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_11__temporal_degradation__light",
+  "source_id": "streamingbench:11",
+  "base_task_id": "sb011_visual_v1__task_7b0d1880d324f00c",
+  "final_intent": "Identify the visible cutting action on the cauliflower.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what is the cook doing to the cauliflower on the board?",
+      "intent": "Identify the visible cutting action on the cauliflower.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_11__temporal_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Must identify cutting/slicing; preparing food alone is insufficient. Washing or frying is wrong for this evidence window. Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: Cutting or slicing the cauliflower with a knife on a cutting board.",
+        "user_intent": "Identify the visible cutting action on the cauliflower."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "6845d35da225fc6bb281fb6d27721f0e30aacf38783133ca6f55e7910af1b9ca",
+      "source_ms": 12000.0,
+      "original_source_ms": 78000.0,
+      "original_source_pts": 998400,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/6845d35da225fc6bb281fb6d27721f0e30aacf38783133ca6f55e7910af1b9ca.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "3c9ed2f2cd79831c86305bed5a78689dc364b4dab129bf0674d524bafe12536c",
+      "source_ms": 14000.0,
+      "original_source_ms": 80000.0,
+      "original_source_pts": 1024000,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/3c9ed2f2cd79831c86305bed5a78689dc364b4dab129bf0674d524bafe12536c.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "c4dd508f58725f786e6accf90fde5591eb9186b5680d1ad8ee744d19eee13ceb",
+      "source_ms": 16000.0,
+      "original_source_ms": 82000.0,
+      "original_source_pts": 1049600,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/c4dd508f58725f786e6accf90fde5591eb9186b5680d1ad8ee744d19eee13ceb.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

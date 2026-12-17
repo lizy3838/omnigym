@@ -1,0 +1,156 @@
+schema_version: 1
+id: streamingbench_211__audio_degradation__light
+family: audio_degradation
+severity: light
+parent_id: streamingbench_211__audio_degradation
+source_id: streamingbench:211
+timeline:
+  version: 3
+  id: streamingbench_211__audio_degradation__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261008
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_211.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/71053cf30e9e039e0b3be1a07dcf54c49aff1637cc6fe110aafb6726efac3a13.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_211.mp4: e306fb3092068692efee19850e8fe43b363768e2012f9d17a56898f0611c4bc4
+  speech/71053cf30e9e039e0b3be1a07dcf54c49aff1637cc6fe110aafb6726efac3a13.wav: 71053cf30e9e039e0b3be1a07dcf54c49aff1637cc6fe110aafb6726efac3a13
+visual: null
+variants:
+- category: audio_degradation
+  description: ''
+  parameters:
+    snr_db: 20
+    stage_ids:
+    - main
+    subtype: rain_bursts
+  variant_id: rain_bursts
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, do the blue dots on the grid rise or fall as you look from left to right?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: audio_condition
+      active_start_sample: 2
+      active_end_sample_exclusive: 64730
+      active_duration_ms: 3458.8125
+      sample_rate_hz: 16000
+      duration_ms: 4121.5625
+      sample_count: 65945
+      pcm_sha256: ffcc109fd3fceb014031f3dac10a47ab53ed7e57b55bdfe82f6f7de78cbd2d98
+      subtype: rain_bursts
+      snr_db: 20.0
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+      noise:
+        subtype: rain_bursts
+        generator: numpy.PCG64
+        seed: 1222029177
+        nonstationary_envelope: true
+        bursts:
+        - amplitude: 1.2209421756615564
+          center_ms: 618.2343749999999
+          sigma_ms: 419.43607230052226
+        - amplitude: 0.8665365714855817
+          center_ms: 2060.78125
+          sigma_ms: 235.32117719657506
+        - amplitude: 1.1415728482465792
+          center_ms: 3503.3281249999995
+          sigma_ms: 198.08296530426762
+      common_gain: 1.0
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 130029.9
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261008
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 8ed6927dc6d80787b2c07f67a5bef0f823ad25feb38969b5cb54088526c0a995
+  audio_track_sha256: 53473bf92c505750e281ec5a45da131bcae84c1a7e6c8f00fbfb5d702699e350
+  utterances_sha256:
+    main: 71053cf30e9e039e0b3be1a07dcf54c49aff1637cc6fe110aafb6726efac3a13

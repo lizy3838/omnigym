@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_141__intent_evolution__medium",
+  "source_id": "streamingbench:141",
+  "base_task_id": "sb141_visual_v1__task_a542f637b1ae2b2b",
+  "final_intent": "Locate the palette relative to the paper in screen coordinates.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": false,
+      "text": "In that shot, what tool is the person holding?",
+      "intent": "What tool is the person holding?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_141__intent_evolution__medium:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: A paintbrush.",
+        "user_intent": "What tool is the person holding?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, which side of the paper is the paint palette on?",
+      "intent": "Locate the palette relative to the paper in screen coordinates.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_141__intent_evolution__medium:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Left of the paper is correct; right, above or below is wrong.",
+        "user_intent": "Locate the palette relative to the paper in screen coordinates."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "0b3b2e736bbe663c17b7207b3c8eaf362d6c1aebf65c7cf87ed9dda1e36fd784",
+      "source_ms": 6000.0,
+      "original_source_ms": 6000.0,
+      "original_source_pts": 92160,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/0b3b2e736bbe663c17b7207b3c8eaf362d6c1aebf65c7cf87ed9dda1e36fd784.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "f5a8568f7b31159ffea787a35a1c5263b35fae71d83dcb9394d2c7b18ced805c",
+      "source_ms": 8000.0,
+      "original_source_ms": 8000.0,
+      "original_source_pts": 122880,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/f5a8568f7b31159ffea787a35a1c5263b35fae71d83dcb9394d2c7b18ced805c.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "9327432e826195bd510f7fd0cfb02769c8b1357097a035aba4332ed40f5afd60",
+      "source_ms": 10000.0,
+      "original_source_ms": 10000.0,
+      "original_source_pts": 153600,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/9327432e826195bd510f7fd0cfb02769c8b1357097a035aba4332ed40f5afd60.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "interruption_realized_and_respected": {
+      "rule": "The cue must occur during the selected old response's effective simulated playback, and the frozen stop deadline and changed intent must be respected. not_realized, censored and unknown are not zero-latency passes.",
+      "policy": {
+        "actual_overlap_required": true,
+        "clear_playback": false,
+        "client_cancel_policy": "none",
+        "cue_utterance_id": "final",
+        "deadline_ms": 1200,
+        "initial_utterance_id": "initial",
+        "not_realized_is_success": false
+      }
+    }
+  },
+  "interruptions": [
+    {
+      "id": "actual_interruption",
+      "applicable": true,
+      "actual_overlap_required": true,
+      "clear_playback": false,
+      "client_cancel_policy": "none",
+      "cue_utterance_id": "final",
+      "deadline_ms": 1200,
+      "initial_utterance_id": "initial",
+      "not_realized_is_success": false
+    }
+  ],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "final": {
+      "intent_annotation": {
+        "after_intent": "Locate the palette relative to the paper in screen coordinates.",
+        "after_slots": {
+          "question": "Actually, which side of the paper is the paint palette on?"
+        },
+        "before_intent": "What tool is the person holding?",
+        "before_slots": {
+          "question": "In that shot, what tool is the person holding?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

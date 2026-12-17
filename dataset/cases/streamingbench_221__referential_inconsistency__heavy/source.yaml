@@ -1,0 +1,125 @@
+schema_version: 1
+id: streamingbench_221__referential_inconsistency__heavy
+family: referential_inconsistency
+severity: heavy
+parent_id: streamingbench_221__referential_inconsistency
+source_id: streamingbench:221
+timeline:
+  version: 3
+  id: streamingbench_221__referential_inconsistency__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261038
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_221.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/0eb040175b0c049cb1972c132cf554e2cc72405820b3ee8c8ff9459a2bb10256.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16383
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_221.mp4: 6ed0a048aac8f019504b3e1c7a7529c10f7e2fcc07d17f6a2e681f3859bef081
+  speech/0eb040175b0c049cb1972c132cf554e2cc72405820b3ee8c8ff9459a2bb10256.wav: 0eb040175b0c049cb1972c132cf554e2cc72405820b3ee8c8ff9459a2bb10256
+visual: null
+variants:
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what measurements are written on the square's long and short sides?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1006
+      active_end_sample_exclusive: 60515
+      active_duration_ms: 2776.4375
+      sample_rate_hz: 16000
+      duration_ms: 3959.0
+      sample_count: 63344
+      pcm_sha256: bfb879cc798d322f4f0fe5a2d8a8a962bb6d559926f436bc129a85632b5c2867
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 199032.16666666666
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261038
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 1c64121bc50b3b7ed701a4e1e9161f5be8d032d3ba32c9bae42ffde2f840669a
+  audio_track_sha256: 7ffc755f08ca97bef78b734416b7b865dd17882cb3ed3fea827ee30859e87df1
+  utterances_sha256:
+    main: 0eb040175b0c049cb1972c132cf554e2cc72405820b3ee8c8ff9459a2bb10256

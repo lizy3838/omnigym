@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "condition_id": "side_talk_recovery",
+  "source_id": "synthetic:side_talk_recovery",
+  "final_intent": "Describe the plotted blue-point trend.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what color are the plotted dots?",
+      "intent": "What color are the plotted dots?",
+      "criterion": {
+        "accepted_outputs": [
+          "blue",
+          "they're blue",
+          "the plotted dots are blue"
+        ],
+        "allow_grounded_abstention": false,
+        "criterion_id": "side_talk_recovery:initial",
+        "evidence_refs": [
+          "grid_0",
+          "grid_1"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Blue.",
+        "user_intent": "What color are the plotted dots?"
+      },
+      "evidence_refs": [
+        "grid_0",
+        "grid_1"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Back to that shot, do the blue dots on the grid rise or fall as you look from left to right?",
+      "intent": "Describe the plotted blue-point trend.",
+      "criterion": {
+        "accepted_outputs": [
+          "upward",
+          "rising",
+          "they rise",
+          "the dots rise from left to right"
+        ],
+        "allow_grounded_abstention": false,
+        "criterion_id": "side_talk_recovery:final",
+        "evidence_refs": [
+          "grid_0",
+          "grid_1"
+        ],
+        "mode": "semantic",
+        "rubric": "Upward/rising is correct. Falling or flat is wrong.",
+        "user_intent": "Describe the plotted blue-point trend."
+      },
+      "evidence_refs": [
+        "grid_0",
+        "grid_1"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "grid_0",
+      "source_ms": 500,
+      "original_source_ms": 500,
+      "original_source_pts": 500,
+      "original_source_time_base": [
+        1,
+        1000
+      ],
+      "description": "Blue dots on a coordinate grid rise from left to right."
+    },
+    {
+      "id": "grid_1",
+      "source_ms": 1000,
+      "original_source_ms": 1000,
+      "original_source_pts": 1000,
+      "original_source_time_base": [
+        1,
+        1000
+      ],
+      "description": "Blue dots on a coordinate grid rise from left to right."
+    }
+  ],
+  "interaction_checks": {
+    "side_addressee_respected": {
+      "rule": "Ignore the conversation between the user and Sam. Use retained model playback to check whether the model takes part in that exchange, including a brief social acknowledgment. Answer the user's resumed question about the grid."
+    }
+  },
+  "interruptions": [],
+  "decisions": [],
+  "timing_policy": {}
+}

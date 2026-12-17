@@ -1,0 +1,61 @@
+OUTPUT FORMAT
+
+Read the policy and review procedure above, then evaluate the assigned
+reviewer_packet. Packets are structured JSON summaries without raw image or
+audio bytes. Evaluate each execution independently using only the supplied
+evidence, without external tools or web access. Stage names and check IDs must
+match the authored packet exactly; the evaluator validates all JSON pointers
+and computes final case-level conjunctions deterministically.
+
+Respond with JSON {"cases": [...]} only, with one object per assigned execution
+in order, using the following fields:
+
+- case_key: supplied case key string.
+- branch_reason: concise explanation of the realized execution path (including
+  superseded versus undelivered stages).
+- branch_ok: true, false, or null.
+- stages: list containing one object for EVERY authored stage in supplied
+  order, each with:
+  - stage_id: exact authored stage ID.
+  - applicability: "applicable", "not_applicable", or "unknown".
+  - stage_state: "selected", "superseded", "unselected", or "unknown".
+  - final_active: true, false, or null.
+  - required_response: true, false, or null.
+  - input_delivered: true, false, or null.
+  - aligned_response_ids: unique list of retained task-associated response IDs.
+  - alignment_reason: concise explanation of response alignment.
+  - retained_text: retained text string or null (use ASR of the retained
+    packet-specific segment if truncated).
+  - retention_verified: true, false, or null.
+  - response_completed: true, false, or null.
+  - full_transcript_supported: true, false, or null.
+  - retained_basis: concise description of the retention evidence used.
+  - associated: true, false, or null.
+  - semantic: object containing ALL SEVEN keys below, each set to "yes", "no",
+    "unknown", or "na" (use "na" only when explicitly inapplicable, including
+    superseded stages):
+      content_correct, target_contradiction, unsupported_target_guess,
+      abstained, abstention_justified, clarification_or_reference_correction,
+      required_branch_actions_satisfied.
+  - reason: concrete explanation citing observed words and rubric criteria.
+  - evidence: nonempty list of exact JSON pointers into reviewer_packet
+    (for example "/stage_contracts/0", "/responses/0").
+- checks: object keyed by EVERY authored scenario check ID (empty {} when the
+  oracle declares no scenario checks). Each value has:
+  - applicability: "applicable", "not_applicable", or "unknown".
+  - value: true, false, or null (must be null unless applicability is
+    "applicable").
+  - stage_id: associated stage ID or null.
+  - reason: concise evidence-backed explanation.
+  - evidence: nonempty list of exact JSON pointers into reviewer_packet.
+- common: object with both required_response_fulfillment and
+  ordinary_turn_nonoverlap; each has value (true/false/null), reason, and
+  evidence (nonempty list of JSON pointers). No response at all satisfies
+  ordinary_turn_nonoverlap if the timeline verifies no overlapping speech, but
+  fails required_response_fulfillment when a reply is required. Compare primary
+  speech end (excluding trailing input silence) against retained substantive
+  onset; prior ongoing assistant speech is not a new initiation.
+- summary_reason: concise summary of intent handling and interaction outcomes.
+- issues: list of {affected_fields, stage_ids, response_ids, category,
+  description, evidence, required_resolution}. Use [] only when no judgment is
+  unknown and all required observations are resolved.

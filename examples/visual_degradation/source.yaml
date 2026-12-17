@@ -1,0 +1,131 @@
+# Compact synthetic adaptation of
+# dataset/cases/streamingbench_215__visual_degradation__heavy.
+schema_version: 1
+id: visual_degradation
+family: visual_degradation
+severity: heavy
+parent_id: streamingbench_215__visual_degradation
+source_id: synthetic:visual_degradation
+timeline:
+  version: 3
+  id: visual_degradation
+  duration_ms: 15000
+  deterministic:
+    seed: 20261017
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/scene.mp4
+    fps: 2
+    width: 640
+    input_duration_ms: 15000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/main.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 1800
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+visual:
+  blur_radius: null
+  end_pts: 15000
+  evidence_pts:
+  - 1000
+  - 1500
+  kind: pixelate
+  occlusion_rgb: null
+  pixel_size: 64
+  roi:
+    x: 0
+    y: 0
+    width: 640
+    height: 360
+  seed: 20261017
+  start_pts: 0
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    x: 0
+    y: 0
+    width: 640
+    height: 360
+  time_base: 1/1000
+variants:
+- category: visual_degradation
+  parameters:
+    kind: pixelate
+    pixel_size: 64
+  variant_id: pixelate
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, once the row of dice is complete, what number is shown on the rightmost die?
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 15000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261017
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 30
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000

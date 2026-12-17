@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_222__visual_degradation__light",
+  "source_id": "streamingbench:222",
+  "base_task_id": "sb222_visual_v1__task_21bba11f4e32eaf0",
+  "final_intent": "Read the displayed denominator factor sequence.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what factors are written under the fraction bar on the right?",
+      "intent": "Read the displayed denominator factor sequence.",
+      "criterion": {
+        "accepted_outputs": [
+          [
+            2,
+            2,
+            5
+          ]
+        ],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_222__visual_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "structured",
+        "rubric": "The visible sequence is 2 x 2 x 5. All multiplicities must be retained. Twenty alone is mathematically equivalent but does not identify the written factors.",
+        "user_intent": "Read the displayed denominator factor sequence."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "03b005f043394f89e379a3aa344acf4d11f9abe57a90fd3f3f0fa36956e651f3",
+      "source_ms": 12012.0,
+      "original_source_ms": 153019.53333333333,
+      "original_source_pts": 4590586,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/03b005f043394f89e379a3aa344acf4d11f9abe57a90fd3f3f0fa36956e651f3.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "4b3094bd730a0073fc842bae283a13d5fb9c8827375faa29d73f43836db14615",
+      "source_ms": 14014.0,
+      "original_source_ms": 155021.53333333333,
+      "original_source_pts": 4650646,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/4b3094bd730a0073fc842bae283a13d5fb9c8827375faa29d73f43836db14615.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

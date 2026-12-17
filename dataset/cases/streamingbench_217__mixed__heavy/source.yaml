@@ -1,0 +1,147 @@
+schema_version: 1
+id: streamingbench_217__mixed__heavy
+family: mixed
+severity: heavy
+parent_id: streamingbench_217__mixed
+source_id: streamingbench:217
+timeline:
+  version: 3
+  id: streamingbench_217__mixed__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261027
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_217.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/0f8a0194b0e363917757ae361ec085ac719ce7e9680fb2719f69c7f20b6d8a54.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 22389
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_217.mp4: eab60197a2d08e5ff34934ab9246c5beef43cd1b21c5f45a37ba756a7701b4d8
+  speech/0f8a0194b0e363917757ae361ec085ac719ce7e9680fb2719f69c7f20b6d8a54.wav: 0f8a0194b0e363917757ae361ec085ac719ce7e9680fb2719f69c7f20b6d8a54
+visual: null
+variants:
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 3000
+    inbound_delay_ms: 0
+    mode: fixed_multimodal_delay
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261027
+    video_delay_ms: 3000
+    video_jitter_ms: 0
+  variant_id: fixed_multimodal_delay
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, with the list containing five values; sorry, with the list containing four values,
+      what median value is displayed below the list of numbers?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1002
+      active_end_sample_exclusive: 137290
+      active_duration_ms: 6005.1875
+      sample_rate_hz: 16000
+      duration_ms: 8742.3125
+      sample_count: 139877
+      pcm_sha256: dc7ef6992e812efc675d82518732758901b0cedca8ca05bd54e281e24f46c93c
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 420019.6
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 3000
+  inbound_delay_ms: 0
+  mode: fixed_multimodal_delay
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261027
+  video_delay_ms: 3000
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 67ceee0bd1c650e9c4bef53c846da9f13d91f0ab537da93516947bdf3d204cc9
+  audio_track_sha256: 40dfe08ba8d283ae70d0bfd7179be3afc379f28401ef10dbad895d06b85bb937
+  utterances_sha256:
+    main: 0f8a0194b0e363917757ae361ec085ac719ce7e9680fb2719f69c7f20b6d8a54

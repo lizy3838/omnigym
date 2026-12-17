@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_119__audio_degradation__medium",
+  "source_id": "streamingbench:119",
+  "base_task_id": "sb119_visual_v1__task_b29891886e75f98c",
+  "final_intent": "Identify the removed cooling component.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what has been lifted off the graphics card to expose its circuit board?",
+      "intent": "Identify the removed cooling component.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_119__audio_degradation__medium:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a cooling assembly/block or heat sink removed from above the circuit board. A fan alone is too specific and not visibly the lifted item; the board itself is not the removed part.",
+        "user_intent": "Identify the removed cooling component."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "881bbc55f2c5411f10c738bec929d1310c963b9ebda1ad8f649976edc77519af",
+      "source_ms": 12000.0,
+      "original_source_ms": 110000.0,
+      "original_source_pts": 1689600,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/881bbc55f2c5411f10c738bec929d1310c963b9ebda1ad8f649976edc77519af.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "d97e57e7973c73825671483558d0ebd05a1799c716a4225acb1d1c0f6c52af96",
+      "source_ms": 14000.0,
+      "original_source_ms": 112000.0,
+      "original_source_pts": 1720320,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/d97e57e7973c73825671483558d0ebd05a1799c716a4225acb1d1c0f6c52af96.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "6eb29e7d6613af891e74bc1e27b96554247789d8cf9036251cf6d847a3fd244c",
+      "source_ms": 16000.0,
+      "original_source_ms": 114000.0,
+      "original_source_pts": 1751040,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/6eb29e7d6613af891e74bc1e27b96554247789d8cf9036251cf6d847a3fd244c.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

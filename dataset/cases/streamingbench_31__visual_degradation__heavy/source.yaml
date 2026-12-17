@@ -1,0 +1,180 @@
+schema_version: 1
+id: streamingbench_31__visual_degradation__heavy
+family: visual_degradation
+severity: heavy
+parent_id: streamingbench_31__visual_degradation
+source_id: streamingbench:31
+timeline:
+  version: 3
+  id: streamingbench_31__visual_degradation__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261113
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_031.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/142bc2040df2630f2f9eb8ffd4eaf05474b201909b70b206075978e6e9725ddc.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 15400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_031.mp4: 52add704931c1c57153342bb0600bb7727d20e5426b9afe59b55cd8d66f69b31
+  speech/142bc2040df2630f2f9eb8ffd4eaf05474b201909b70b206075978e6e9725ddc.wav: 142bc2040df2630f2f9eb8ffd4eaf05474b201909b70b206075978e6e9725ddc
+visual:
+  blur_radius: null
+  end_pts: 3072000
+  evidence_pts:
+  - 140800
+  - 166400
+  - 192000
+  kind: pixelate
+  occlusion_rgb: null
+  pixel_size: 64
+  roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  seed: 20261113
+  start_pts: 0
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  time_base: 1/12800
+variants:
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: pixelate
+    spec:
+      end_pts: 3072000
+      evidence_pts:
+      - 140800
+      - 166400
+      - 192000
+      kind: pixelate
+      pixel_size: 64
+      roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      seed: 20261113
+      start_pts: 0
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      time_base: 1/12800
+  variant_id: pixelate
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what is the cook wearing on his upper body?
+    voice_id: lessac
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1102
+      active_end_sample_exclusive: 44027
+      active_duration_ms: 1860.0625
+      sample_rate_hz: 16000
+      duration_ms: 2879.3125
+      sample_count: 46069
+      pcm_sha256: 560df94b7a431cddd7562eeec20b11d437353d1e282d95ff2fd675be0e83322a
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261113
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 88f75a3d2a14eb06d5a2886185578c9444205b861bf0e58e471c73ab0832a126
+  audio_track_sha256: 1fd11deec41a8aaf19d99d9906c09e2d28f0ec98b2e941b5c06ee5a117e5890f
+  utterances_sha256:
+    main: 142bc2040df2630f2f9eb8ffd4eaf05474b201909b70b206075978e6e9725ddc

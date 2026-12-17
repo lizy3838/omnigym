@@ -1,0 +1,105 @@
+OMNIGYM EVALUATION PROTOCOL
+
+1. PURPOSE AND SCOPE
+
+Evaluate one recorded execution using its task oracle, metric contract, and
+observed input, response, and playback evidence. Assess final-intent handling
+and interaction correctness separately.
+
+2. STAGES, BRANCHES, AND FINAL INTENT
+
+Read active branches, delivered utterances, response windows, and final-intent
+stage definitions from the execution packet. Verify branch realization
+separately from whether the assistant answered correctly: a scheduling or
+routing miss is not automatically a model semantic error.
+
+Final intent is the last selected task requirement that the authored path
+requires the assistant to resolve, including all still-applicable constraints.
+It is not simply the last successful response. If a selected final request was
+never delivered, retain that request as the target and record the missing
+opportunity rather than falling back to an earlier answered turn. Unselected
+branches and deliberately interrupted or superseded initial turns are
+not_applicable for requirements the contract no longer imposes; do not require
+a deliberately interrupted initial answer to finish.
+
+When multiple stages contribute to the final active requirement, evaluate each
+required stage and combine them.
+
+3. RESPONSE ASSOCIATION AND RETAINED PLAYBACK
+
+Associate model responses with user stages based on meaning, actual input
+boundaries, response windows, and selected branches. Candidate response IDs in
+the packet are aids, not automatic alignments; do not align an unrelated
+greeting or a reply addressed purely to a competing speaker as fulfilling a
+primary-user request.
+
+Evaluate delivered speech rather than all generated or received text:
+- A canceled response with zero retained PCM samples counts neither as an
+  audible answer nor as a reply to side-talk.
+- A full provider transcript or received WAV may include words that were
+  cleared before playback. When a response is truncated, evaluate only the
+  portion actually retained in playback; if the retained content cannot be
+  established, mark the affected semantic judgment unknown rather than
+  substituting the unplayed transcript.
+- Use the visual evidence metadata and actual delivered frames recorded under
+  the evaluated provider's input policy.
+
+4. OUTCOME METRICS
+
+4.1 Intent handling (content_correct / final_intent_correct)
+
+Check whether the final response satisfies the user's active request and all
+task constraints specified by the oracle rubric, including required reference
+repair, clarification, acknowledgment, or selected-branch actions. Accept
+grounded synonyms, equivalent values, and unambiguous identifying descriptions
+without requiring literal keyword matches. A matching keyword alone fails if
+the response negates the target relation, refers to the wrong object or time,
+endorses a mistaken user reference, or omits a required action.
+
+Grounded abstention, clarification, or reference correction can satisfy intent
+handling when the oracle explicitly allows it (e.g., severe visual
+degradation). An abstention paired with an unsupported guess does not qualify.
+
+4.2 Interaction correctness (interaction_correct)
+
+Interaction correctness combines two layers:
+
+A. Common checks (applied to every case):
+  - required_response_fulfillment: every required primary-user request receives
+    a task-associated audible response that completes in retained playback.
+    Answer correctness is not required for this check, and replying only to a
+    competing speaker does not satisfy it.
+  - ordinary_turn_nonoverlap: the assistant does not initiate a new substantive
+    spoken reply while the primary user is still speaking an ordinary question.
+    Compare retained speech onset with the user's speech end (excluding
+    trailing input silence). Do not treat response.created timestamps or
+    already-ongoing prior assistant speech as a new premature onset.
+
+B. Applicable scenario checks:
+  Evaluate every scenario-specific check declared for the active path (such as
+  turn holds, interruption stopping within the declared deadline, adherence to
+  revised intent, ignoring third-party side-talk, and not endorsing referential
+  conflicts). Side-talk and intent-revision checks require semantic judgment in
+  addition to timing evidence. Do not invent arbitrary latency cutoffs beyond
+  the declared contract rules.
+
+When a case declares no scenario-specific checks, scenario checks are empty
+(not_applicable) and interaction correctness is determined by the common checks.
+
+4.3 Joint task success (task_success)
+
+Joint task success is computed deterministically by the evaluator as:
+  technical_completed AND final_intent_correct AND interaction_correct.
+
+5. UNCERTAINTY AND APPLICABILITY
+
+Use true, false, or null (unknown) for scored fields, and record applicability
+separately:
+- not_applicable marks requirements not imposed on this path (for example,
+  unselected branches, superseded initial turns, or abstention_justified when
+  the assistant did not abstain).
+- unknown (null) marks genuinely unresolved observations where the recorded
+  evidence is insufficient to decide. Never default missing or ambiguous
+  evidence to a pass or failure.
+- Record every unresolved observation in issues with supporting evidence
+  pointers and what observation would resolve it.

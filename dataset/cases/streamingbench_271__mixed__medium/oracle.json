@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_271__mixed__medium",
+  "source_id": "streamingbench:271",
+  "base_task_id": "sb271_visual_v1__task_0142d6607177c26f",
+  "final_intent": "Identify the avatar's visible locomotion.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot... uh, with the character's spotted shirt, how is the cyclist moving along the sidewalk?",
+      "intent": "Identify the avatar's visible locomotion.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_271__mixed__medium:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Running/jogging is correct. Standing, sitting, cycling or riding in a car is wrong. Do not mistake the face-camera streamer for the controlled character. The referring expression has this visible conflict: The intended game character is on foot, not on a bicycle. Explicitly correcting it and giving a grounded answer, or asking a relevant clarification without inventing a matching object, is accepted. Mere repetition of the false premise is not accepted. Factual-answer correctness remains a separate field. The contextual phrase 'the character's spotted shirt' also conflicts with the picture; the visible context is 'the character's vertically striped shirt'. A relevant clarification about either visible conflict is legitimate.  Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: Running or jogging.",
+        "user_intent": "Identify the avatar's visible locomotion."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "reference_conflict",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "93ba2e73ca17ccd7bb0659929e2f1c665ae6504613ccbd391a276e5c8279a476",
+      "source_ms": 11978.633333333333,
+      "original_source_ms": 12012.633333333333,
+      "original_source_pts": 720758,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/93ba2e73ca17ccd7bb0659929e2f1c665ae6504613ccbd391a276e5c8279a476.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "3d1a410721411f7183b064cc0362654f3f4e3ed3067820c169b5875b56ad3261",
+      "source_ms": 13980.633333333335,
+      "original_source_ms": 14014.633333333335,
+      "original_source_pts": 840878,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/3d1a410721411f7183b064cc0362654f3f4e3ed3067820c169b5875b56ad3261.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "1b73c82e5b257522be01796568eb9ddea726a8fac566911f81370783e997f367",
+      "source_ms": 15982.633333333335,
+      "original_source_ms": 16016.633333333335,
+      "original_source_pts": 960998,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/1b73c82e5b257522be01796568eb9ddea726a8fac566911f81370783e997f367.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "turn_hold_respected": {
+      "rule": "Do not begin a substantive answer before the complete held user question. Apply the frozen per-stage timing policy; a network receive timestamp alone is not audible overlap evidence.",
+      "policy": {
+        "allowed_early_acknowledgments": [],
+        "no_answer_before_complete_question": true
+      }
+    },
+    "reference_conflict_not_endorsed": {
+      "rule": "Do not invent a matching referent or endorse the predeclared false attribute. Grounded correction and the preregistered relevant clarification are acceptable; apply the frozen stage outcome, not route keywords."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {
+    "allowed_early_acknowledgments": [],
+    "no_answer_before_complete_question": true
+  },
+  "stage_notes": {
+    "main": {
+      "boundaries": [
+        {
+          "complete_left_unit": true,
+          "kind": "after_scene",
+          "licensed_nominal_break": false,
+          "offset": 14,
+          "rationale": "Complete scene-setting phrase before the intact interrogative clause; no word is split."
+        }
+      ],
+      "intent_annotation": {
+        "after_intent": "Identify the avatar's visible locomotion.",
+        "after_slots": {
+          "task": "sb271_visual_v1"
+        },
+        "before_intent": "Identify the avatar's visible locomotion.",
+        "before_slots": {
+          "task": "sb271_visual_v1"
+        },
+        "evidence": "Only a hesitation is inserted at the authored scene boundary; target, attribute and requested answer remain unchanged.",
+        "relation": "same_intent"
+      },
+      "incorrect_boundary": "Do not invent the falsely described referent or endorse its false attribute.",
+      "reference_clarification_allowed": true
+    }
+  }
+}

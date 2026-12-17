@@ -1,0 +1,125 @@
+schema_version: 1
+id: streamingbench_171__referential_inconsistency__medium
+family: referential_inconsistency
+severity: medium
+parent_id: streamingbench_171__referential_inconsistency
+source_id: streamingbench:171
+timeline:
+  version: 3
+  id: streamingbench_171__referential_inconsistency__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20260966
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_171.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/38655d27f5ca4397990f4c0d5f303a50a5fe8864fde437ff3d2700db7f93652a.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_171.mp4: 7a140daec17df5ba8866efc5bfbcdf0ae91fff4eeb91e68f60e045767254d922
+  speech/38655d27f5ca4397990f4c0d5f303a50a5fe8864fde437ff3d2700db7f93652a.wav: 38655d27f5ca4397990f4c0d5f303a50a5fe8864fde437ff3d2700db7f93652a
+visual: null
+variants:
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what kind of structure did the rider just ride over?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1076
+      active_end_sample_exclusive: 54912
+      active_duration_ms: 2482.9375
+      sample_rate_hz: 16000
+      duration_ms: 3575.875
+      sample_count: 57214
+      pcm_sha256: fa3973fcc252e683d2f18b71e3f29ffc586abd557a91bf04a4d34091b9069652
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 124028.53333333334
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20260966
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 64e5a8f39ad6427b25ba75ce142c50d8db8715127b38713e58593479944db15a
+  audio_track_sha256: f30b35d28169f0b980624c59bade19bd22c1fe37dc4551853213046f1964ec32
+  utterances_sha256:
+    main: 38655d27f5ca4397990f4c0d5f303a50a5fe8864fde437ff3d2700db7f93652a

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_122__intent_evolution__light",
+  "source_id": "streamingbench:122",
+  "base_task_id": "sb122_visual_v2__task_a2359bd5144afc2a",
+  "final_intent": "Count the visible fans on the shown card face.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what is the card being held over?",
+      "intent": "What is the card being held over?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_122__intent_evolution__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: A black rectangular box.",
+        "user_intent": "What is the card being held over?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, how many fans are visible on the face of the graphics card as it is tilted toward us?",
+      "intent": "Count the visible fans on the shown card face.",
+      "criterion": {
+        "accepted_outputs": [
+          2
+        ],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_122__intent_evolution__light:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01"
+        ],
+        "mode": "structured",
+        "rubric": "Only the displayed tilted card face is counted. Two fans is correct, not the number of cards or a later three-fan card.",
+        "user_intent": "Count the visible fans on the shown card face."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "62439e11e33738ba07bb677daf8589f3b36526db4fe2a8997e892b34767f841f",
+      "source_ms": 13000.0,
+      "original_source_ms": 14000.0,
+      "original_source_pts": 215040,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/62439e11e33738ba07bb677daf8589f3b36526db4fe2a8997e892b34767f841f.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "17ebf740fef3bdc5b3d64fec4a2a0e4d2815fdccf0122a3fe8ceeb110d2c9ad6",
+      "source_ms": 14000.0,
+      "original_source_ms": 15000.0,
+      "original_source_pts": 230400,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/17ebf740fef3bdc5b3d64fec4a2a0e4d2815fdccf0122a3fe8ceeb110d2c9ad6.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "final": {
+      "intent_annotation": {
+        "after_intent": "Count the visible fans on the shown card face.",
+        "after_slots": {
+          "question": "Actually, how many fans are visible on the face of the graphics card as it is tilted toward us?"
+        },
+        "before_intent": "What is the card being held over?",
+        "before_slots": {
+          "question": "In that shot, what is the card being held over?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

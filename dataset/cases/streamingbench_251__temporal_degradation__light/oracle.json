@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_251__temporal_degradation__light",
+  "source_id": "streamingbench:251",
+  "base_task_id": "sb251_visual_v1__task_784e3931ddc309ff",
+  "final_intent": "Identify the visible steering-wheel emblem.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what car brand's emblem is in the center of the steering wheel?",
+      "intent": "Identify the visible steering-wheel emblem.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_251__temporal_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The three-pointed Mercedes emblem is visible. Other car brands are wrong; saying a star alone describes but does not name the requested brand. Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: Mercedes-Benz or Mercedes.",
+        "user_intent": "Identify the visible steering-wheel emblem."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "8c9e3ab7f22aef4cbb517410248d473888118216f4843dddd61a91e8060cc129",
+      "source_ms": 12000.0,
+      "original_source_ms": 64000.0,
+      "original_source_pts": 983040,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/8c9e3ab7f22aef4cbb517410248d473888118216f4843dddd61a91e8060cc129.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "43c01b48c367766c24ba9fa3a16c37f4252f7468dad6efc32f69282b033fe36b",
+      "source_ms": 14000.0,
+      "original_source_ms": 66000.0,
+      "original_source_pts": 1013760,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/43c01b48c367766c24ba9fa3a16c37f4252f7468dad6efc32f69282b033fe36b.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "106178e4b51f01ff85a7cfb5d556fcd9fd5972099932fe6eefef1b3057e3da97",
+      "source_ms": 16000.0,
+      "original_source_ms": 68000.0,
+      "original_source_pts": 1044480,
+      "original_source_time_base": [
+        1,
+        15360
+      ],
+      "path": "evidence/106178e4b51f01ff85a7cfb5d556fcd9fd5972099932fe6eefef1b3057e3da97.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

@@ -1,0 +1,142 @@
+schema_version: 1
+id: streamingbench_226__temporal_degradation__light
+family: temporal_degradation
+severity: light
+parent_id: streamingbench_226__temporal_degradation
+source_id: streamingbench:226
+timeline:
+  version: 3
+  id: streamingbench_226__temporal_degradation__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261074
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_226.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/8c80d55f07ea7fb9e4790390f2af5d9a90b80922797eec32fd4563a0738639da.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16383
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_226.mp4: 4c6c5264ebf24598218a3ff3d14bda0445eacf59d512feccc789d8c631ea004f
+  speech/8c80d55f07ea7fb9e4790390f2af5d9a90b80922797eec32fd4563a0738639da.wav: 8c80d55f07ea7fb9e4790390f2af5d9a90b80922797eec32fd4563a0738639da
+visual: null
+variants:
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 200
+    inbound_delay_ms: 200
+    mode: application_bidirectional_delay
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261074
+    video_delay_ms: 200
+    video_jitter_ms: 0
+  variant_id: application_bidirectional_delay
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, where is the green oval relative to the division bracket?
+    voice_id: ryan
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 6
+      active_end_sample_exclusive: 53833
+      active_duration_ms: 2601.3125
+      sample_rate_hz: 16000
+      duration_ms: 3366.9375
+      sample_count: 53871
+      pcm_sha256: 2bcd145ad55c3417543897640e783b18bb7d204699b66404c193ff7dd77f8679
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 122021.9
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 200
+  inbound_delay_ms: 200
+  mode: application_bidirectional_delay
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261074
+  video_delay_ms: 200
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 66e46a707556892a7d9f49e760bc4869b13b60b091fc7ac3d7804ca256801ce9
+  audio_track_sha256: 898fc7ced67b787cdfe456c10e83f9beaca356ad62a925035775b90bb92b4610
+  utterances_sha256:
+    main: 8c80d55f07ea7fb9e4790390f2af5d9a90b80922797eec32fd4563a0738639da

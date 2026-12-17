@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_271__intent_evolution__light",
+  "source_id": "streamingbench:271",
+  "base_task_id": "sb271_visual_v1__task_287275760fbe5c4c",
+  "final_intent": "Identify the avatar's visible locomotion.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what pattern is on the character's shirt?",
+      "intent": "What pattern is on the character's shirt?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_271__intent_evolution__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Vertical stripes.",
+        "user_intent": "What pattern is on the character's shirt?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, how is the game character moving along the sidewalk?",
+      "intent": "Identify the avatar's visible locomotion.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_271__intent_evolution__light:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Running/jogging is correct. Standing, sitting, cycling or riding in a car is wrong. Do not mistake the face-camera streamer for the controlled character.",
+        "user_intent": "Identify the avatar's visible locomotion."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "93ba2e73ca17ccd7bb0659929e2f1c665ae6504613ccbd391a276e5c8279a476",
+      "source_ms": 11978.633333333333,
+      "original_source_ms": 12012.633333333333,
+      "original_source_pts": 720758,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/93ba2e73ca17ccd7bb0659929e2f1c665ae6504613ccbd391a276e5c8279a476.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "3d1a410721411f7183b064cc0362654f3f4e3ed3067820c169b5875b56ad3261",
+      "source_ms": 13980.633333333335,
+      "original_source_ms": 14014.633333333335,
+      "original_source_pts": 840878,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/3d1a410721411f7183b064cc0362654f3f4e3ed3067820c169b5875b56ad3261.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "1b73c82e5b257522be01796568eb9ddea726a8fac566911f81370783e997f367",
+      "source_ms": 15982.633333333335,
+      "original_source_ms": 16016.633333333335,
+      "original_source_pts": 960998,
+      "original_source_time_base": [
+        1,
+        60000
+      ],
+      "path": "evidence/1b73c82e5b257522be01796568eb9ddea726a8fac566911f81370783e997f367.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "final": {
+      "intent_annotation": {
+        "after_intent": "Identify the avatar's visible locomotion.",
+        "after_slots": {
+          "question": "Actually, how is the game character moving along the sidewalk?"
+        },
+        "before_intent": "What pattern is on the character's shirt?",
+        "before_slots": {
+          "question": "In that shot, what pattern is on the character's shirt?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

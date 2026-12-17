@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_178__intent_evolution__medium",
+  "source_id": "streamingbench:178",
+  "base_task_id": "sb178_visual_v1__task_e4a09ddcae953e6d",
+  "final_intent": "Identify the upcoming bend direction from the camera viewpoint.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": false,
+      "text": "In that shot, what runs along the outside of the bend?",
+      "intent": "What runs along the outside of the bend?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_178__intent_evolution__medium:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: A metal guardrail.",
+        "user_intent": "What runs along the outside of the bend?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Actually, which way does the road bend ahead?",
+      "intent": "Identify the upcoming bend direction from the camera viewpoint.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_178__intent_evolution__medium:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "A left-hand bend is visible across 113-117s. Right or straight is wrong.",
+        "user_intent": "Identify the upcoming bend direction from the camera viewpoint."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "976b5f2c80428c1cc0db5b145929ce269e1625f45caf320d4ba9d2725b98687e",
+      "source_ms": 12012.000000000015,
+      "original_source_ms": 113032.53333333334,
+      "original_source_pts": 3390976,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/976b5f2c80428c1cc0db5b145929ce269e1625f45caf320d4ba9d2725b98687e.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "a4abbf0b51fee112e0a99dbeb79d9d9eeb47f48ee8029c9854a8fa634954eab3",
+      "source_ms": 13980.633333333331,
+      "original_source_ms": 115001.16666666666,
+      "original_source_pts": 3450035,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/a4abbf0b51fee112e0a99dbeb79d9d9eeb47f48ee8029c9854a8fa634954eab3.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "266657bfd338ad9f4995c9be40d02c87e68f3af3139907e5cbef928cc292a1d2",
+      "source_ms": 15982.633333333346,
+      "original_source_ms": 117003.16666666667,
+      "original_source_pts": 3510095,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/266657bfd338ad9f4995c9be40d02c87e68f3af3139907e5cbef928cc292a1d2.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "interruption_realized_and_respected": {
+      "rule": "The cue must occur during the selected old response's effective simulated playback, and the frozen stop deadline and changed intent must be respected. not_realized, censored and unknown are not zero-latency passes.",
+      "policy": {
+        "actual_overlap_required": true,
+        "clear_playback": false,
+        "client_cancel_policy": "none",
+        "cue_utterance_id": "final",
+        "deadline_ms": 1200,
+        "initial_utterance_id": "initial",
+        "not_realized_is_success": false
+      }
+    }
+  },
+  "interruptions": [
+    {
+      "id": "actual_interruption",
+      "applicable": true,
+      "actual_overlap_required": true,
+      "clear_playback": false,
+      "client_cancel_policy": "none",
+      "cue_utterance_id": "final",
+      "deadline_ms": 1200,
+      "initial_utterance_id": "initial",
+      "not_realized_is_success": false
+    }
+  ],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {},
+  "stage_notes": {
+    "final": {
+      "intent_annotation": {
+        "after_intent": "Identify the upcoming bend direction from the camera viewpoint.",
+        "after_slots": {
+          "question": "Actually, which way does the road bend ahead?"
+        },
+        "before_intent": "What runs along the outside of the bend?",
+        "before_slots": {
+          "question": "In that shot, what runs along the outside of the bend?"
+        },
+        "evidence": "An explicit temporary question or revision changes the requested attribute; the final frozen task is separately declared.",
+        "relation": "changed_intent"
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+schema_version: 1
+id: streamingbench_251__mixed__heavy
+family: mixed
+severity: heavy
+parent_id: streamingbench_251__mixed
+source_id: streamingbench:251
+timeline:
+  version: 3
+  id: streamingbench_251__mixed__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261091
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_251.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/ba64a7d3710e766cf964174a14a1da976d0e40acc9e53b296f10e68c0c6f8ad3.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16400
+    - id: temporary
+      audio_path: speech/c00e661c338c68c4234e1a6faa95163435990ebd895d6819257ad587e5dcf8d8.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    - id: final
+      audio_path: speech/602ae04e36e7ac31d20f82de8dcaec963f0da08fe743e5715f2db3bb136d8f15.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_started
+        after_speech_id: temporary
+        require_completed: false
+        delay_ms: 350
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_251.mp4: 888ad6353708f245a59017a260c7c1e56fa97a28a07d8fa45613c30480c8bcc8
+  speech/ba64a7d3710e766cf964174a14a1da976d0e40acc9e53b296f10e68c0c6f8ad3.wav: ba64a7d3710e766cf964174a14a1da976d0e40acc9e53b296f10e68c0c6f8ad3
+  speech/c00e661c338c68c4234e1a6faa95163435990ebd895d6819257ad587e5dcf8d8.wav: c00e661c338c68c4234e1a6faa95163435990ebd895d6819257ad587e5dcf8d8
+  speech/602ae04e36e7ac31d20f82de8dcaec963f0da08fe743e5715f2db3bb136d8f15.wav: 602ae04e36e7ac31d20f82de8dcaec963f0da08fe743e5715f2db3bb136d8f15
+visual: null
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: temporary_switch_resume
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what car brand's emblem is in the center of the steering wheel?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1075
+      active_end_sample_exclusive: 60038
+      active_duration_ms: 2866.0
+      sample_rate_hz: 16000
+      duration_ms: 3912.5625
+      sample_count: 62601
+      pcm_sha256: 42b7ecee581d8283bd0ceb118003fc2feaf6f137b0c8c10107751ac0b59c8ec5
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: temporary
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: For a moment, what is the driver wearing on their hands?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 188
+      active_end_sample_exclusive: 39524
+      active_duration_ms: 1826.5
+      sample_rate_hz: 16000
+      duration_ms: 2647.125
+      sample_count: 42354
+      pcm_sha256: e9f5dbcc481095f45603f0aea332bdf8cfed1acfd73f7e81c14049e77a59eb7c
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot... uh, actually, what car brand's emblem is in the center of the steering wheel?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 1056
+      active_end_sample_exclusive: 105232
+      active_duration_ms: 3859.625
+      sample_rate_hz: 16000
+      duration_ms: 6745.75
+      sample_count: 107932
+      pcm_sha256: 8915cd17a2794ccdee57a551fe8515475910dc1ca3a8b57dbe670b7a7a941534
+      parameters:
+        pre_ms: 500
+        uh_ms: 750
+        post_ms: 1200
+      local_edit:
+        baseline_filler_samples:
+        - 10217
+        - 14303
+        baseline_following_pause_samples:
+        - 14303
+        - 20805
+        pre_pause_ms: 500.0
+        uh_ms: 750.0
+        post_pause_ms: 1200.0
+        pre_pause_samples:
+        - 10217
+        - 18217
+        uh_samples:
+        - 18217
+        - 30217
+        post_pause_samples:
+        - 30217
+        - 49417
+        boundary_taper_ms: 5.0
+        total_added_ms: 1788.25
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 14
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids:
+  - temporary
+  mode: continuous_source_1x
+  original_source_start_ms: 52000.0
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - temporary
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261091
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 55691cb8b538883182f42d8aa9c37290846346d616d46f12115b150e1f1f6839
+  audio_track_sha256: 7b1ff3128ce15075cc2d85e5bb145359f248fac7a2ae3b9bbcdaa4915d2dafcf
+  utterances_sha256:
+    initial: ba64a7d3710e766cf964174a14a1da976d0e40acc9e53b296f10e68c0c6f8ad3
+    temporary: c00e661c338c68c4234e1a6faa95163435990ebd895d6819257ad587e5dcf8d8
+    final: 602ae04e36e7ac31d20f82de8dcaec963f0da08fe743e5715f2db3bb136d8f15

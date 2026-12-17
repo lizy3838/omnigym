@@ -1,0 +1,9 @@
+{
+  "responses": [
+    {
+      "utterance_id": "main",
+      "text": "The rightmost die shows the number two.",
+      "audio_ms": 920
+    }
+  ]
+}

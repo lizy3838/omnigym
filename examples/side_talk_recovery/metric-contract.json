@@ -1,0 +1,19 @@
+{
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "interaction_check_ids": [
+    "side_addressee_respected"
+  ],
+  "interruptions": [],
+  "stage_ids": [
+    "initial",
+    "final"
+  ],
+  "schema_version": 1,
+  "condition_id": "side_talk_recovery",
+  "source_id": "synthetic:side_talk_recovery",
+  "group": "side_talk_recovery",
+  "severity": "light",
+  "kind": "distractor"
+}

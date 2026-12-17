@@ -1,0 +1,32 @@
+{
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "interaction_check_ids": [
+    "interruption_realized_and_respected"
+  ],
+  "interruptions": [
+    {
+      "id": "actual_interruption",
+      "applicable": true,
+      "actual_overlap_required": true,
+      "clear_playback": false,
+      "client_cancel_policy": "none",
+      "cue_utterance_id": "final",
+      "deadline_ms": 1200,
+      "initial_utterance_id": "temporary",
+      "not_realized_is_success": false
+    }
+  ],
+  "stage_ids": [
+    "initial",
+    "temporary",
+    "final"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_171__intent_evolution__heavy",
+  "source_id": "streamingbench:171",
+  "group": "intent_evolution",
+  "severity": "heavy",
+  "kind": "distractor"
+}

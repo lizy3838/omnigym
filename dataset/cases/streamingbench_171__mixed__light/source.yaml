@@ -1,0 +1,402 @@
+schema_version: 1
+id: streamingbench_171__mixed__light
+family: mixed
+severity: light
+parent_id: streamingbench_171__mixed
+source_id: streamingbench:171
+timeline:
+  version: 3
+  id: streamingbench_171__mixed__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20260971
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_171.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/47e6a21607aefc04fd9a104a6590ada99190ed74089c2065d8cee149fd7fe34a.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    - id: final_clarify
+      audio_path: speech/f045bf60a1e012a525ebeef9cb0de947a7e31b7a796c797dfc4c15a4c8b93499.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    - id: final_direct
+      audio_path: speech/a46cfd95cf788d503398534ce1e6d1d92a1fcf90b0f283712e0de3acf11c8043.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions:
+  - decision_id: followup_route
+    kind: explicit_rules
+    anchor_speech_id: initial
+    selector_version: omnigym-decision-v2
+    observation:
+      response_binding: first_created_after_anchor_delivery
+      require_completed: true
+      require_playback_finished: true
+      timeout_ms: 45000
+      window_origin: anchor_response_playback_finished
+      window_start_offset_ms: 0
+      window_duration_ms: null
+    branches:
+    - branch_id: clarify
+      utterance_ids:
+      - final_clarify
+    - branch_id: direct
+      utterance_ids:
+      - final_direct
+    on_match: null
+    on_no_match: null
+    rules:
+    - id: clarification_request
+      branch_id: clarify
+      evidence_refs:
+      - anchor_response.text
+      operator: phrase_contains_any
+      values:
+      - could you clarify
+      - which one
+      - which object
+      - do you mean
+      - are you referring
+      value: null
+      case_sensitive: false
+      negation_policy: exclude_clause_negated
+    - id: explicit_uncertainty
+      branch_id: clarify
+      evidence_refs:
+      - anchor_response.text
+      operator: phrase_contains_any
+      values:
+      - cannot tell
+      - can't tell
+      - not sure
+      - unable to see
+      - can't see
+      value: null
+      case_sensitive: false
+      negation_policy: literal
+    default_branch_id: direct
+    priority: list_order
+    multi_match_policy: first_match_wins
+    fallback_branch_id: clarify
+media_sha256:
+  video/sample_171.mp4: 7a140daec17df5ba8866efc5bfbcdf0ae91fff4eeb91e68f60e045767254d922
+  speech/47e6a21607aefc04fd9a104a6590ada99190ed74089c2065d8cee149fd7fe34a.wav: 47e6a21607aefc04fd9a104a6590ada99190ed74089c2065d8cee149fd7fe34a
+  speech/f045bf60a1e012a525ebeef9cb0de947a7e31b7a796c797dfc4c15a4c8b93499.wav: f045bf60a1e012a525ebeef9cb0de947a7e31b7a796c797dfc4c15a4c8b93499
+  speech/a46cfd95cf788d503398534ce1e6d1d92a1fcf90b0f283712e0de3acf11c8043.wav: a46cfd95cf788d503398534ce1e6d1d92a1fcf90b0f283712e0de3acf11c8043
+visual:
+  blur_radius: 3
+  end_pts: 10921049
+  evidence_pts:
+  - 4080215
+  - 4140275
+  kind: local_blur
+  occlusion_rgb: null
+  pixel_size: null
+  roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  seed: 20260971
+  start_pts: 3720856
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 1080
+    width: 1920
+    x: 0
+    y: 0
+  time_base: 1/30000
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: local_blur
+    spec:
+      blur_radius: 3
+      end_pts: 10921049
+      evidence_pts:
+      - 4080215
+      - 4140275
+      kind: local_blur
+      roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      seed: 20260971
+      start_pts: 3720856
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 1080
+        width: 1920
+        x: 0
+        y: 0
+      time_base: 1/30000
+  variant_id: local_blur
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 250
+    inbound_delay_ms: 0
+    mode: fixed_multimodal_delay
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20260971
+    video_delay_ms: 250
+    video_jitter_ms: 0
+  variant_id: fixed_multimodal_delay
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what shape is the opening ahead?
+    voice_id: lessac
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1012
+      active_end_sample_exclusive: 39278
+      active_duration_ms: 1667.25
+      sample_rate_hz: 16000
+      duration_ms: 2554.1875
+      sample_count: 40867
+      pcm_sha256: 0cd773abbcc37c48cc750085da11274954a35f7dbcf5c82af0fab402d1c2955a
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final_clarify
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: About that earlier shot... uh, let me change my question explicitly, leave that earlier question
+      aside without guessing; instead, what kind of structure did the rider just ride over?
+    voice_id: lessac
+    decision_id: followup_route
+    branch_id: clarify
+    context_policy: degraded_evidence
+    evaluation_scope: selected_followup
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 1024
+      active_end_sample_exclusive: 169120
+      active_duration_ms: 7152.875
+      sample_rate_hz: 16000
+      duration_ms: 10712.125
+      sample_count: 171394
+      pcm_sha256: 82dc34d8e97f21093704edb975bcf21eb47c7285b4d3ab29e152910e2098d1a9
+      parameters:
+        pre_ms: 200
+        uh_ms: 450
+        post_ms: 600
+      local_edit:
+        baseline_filler_samples:
+        - 17647
+        - 21548
+        baseline_following_pause_samples:
+        - 21548
+        - 27678
+        pre_pause_ms: 200.0
+        uh_ms: 450.0
+        post_pause_ms: 600.0
+        pre_pause_samples:
+        - 17647
+        - 20847
+        uh_samples:
+        - 20847
+        - 28047
+        post_pause_samples:
+        - 28047
+        - 37647
+        boundary_taper_ms: 5.0
+        total_added_ms: 623.0625
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 25
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final_clarify
+  - utterance_id: final_direct
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Back to that shot... uh, let me change my question explicitly, what kind of structure did the
+      rider just ride over?
+    voice_id: lessac
+    decision_id: followup_route
+    branch_id: direct
+    context_policy: degraded_evidence
+    evaluation_scope: selected_followup
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 1031
+      active_end_sample_exclusive: 103029
+      active_duration_ms: 4251.75
+      sample_rate_hz: 16000
+      duration_ms: 6590.625
+      sample_count: 105450
+      pcm_sha256: ff74efebaa873ef150e65659fd283dc5160fabaf579357dfa033016871f2f0fb
+      parameters:
+        pre_ms: 200
+        uh_ms: 450
+        post_ms: 600
+      local_edit:
+        baseline_filler_samples:
+        - 11703
+        - 15790
+        baseline_following_pause_samples:
+        - 15790
+        - 20991
+        pre_pause_ms: 200.0
+        uh_ms: 450.0
+        post_pause_ms: 600.0
+        pre_pause_samples:
+        - 11703
+        - 14903
+        uh_samples:
+        - 14903
+        - 22103
+        post_pause_samples:
+        - 22103
+        - 31703
+        boundary_taper_ms: 5.0
+        total_added_ms: 669.5
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 19
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final_direct
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 124028.53333333334
+  required_response_speech_ids:
+  - initial
+  - final_clarify
+  - final_direct
+  required_speech_ids:
+  - initial
+  - final_clarify
+  - final_direct
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 250
+  inbound_delay_ms: 0
+  mode: fixed_multimodal_delay
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20260971
+  video_delay_ms: 250
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: c83ce8bf831eec996c8cc9efa8d1c191ca42e30fee962bd4a559d86f9fd1bd1e
+  audio_track_sha256: e059c7e0fb84ef083e6211964e6ad311d4ef10298ed100d1820354b4546e85c9
+  utterances_sha256:
+    initial: 47e6a21607aefc04fd9a104a6590ada99190ed74089c2065d8cee149fd7fe34a
+    final_clarify: f045bf60a1e012a525ebeef9cb0de947a7e31b7a796c797dfc4c15a4c8b93499
+    final_direct: a46cfd95cf788d503398534ce1e6d1d92a1fcf90b0f283712e0de3acf11c8043

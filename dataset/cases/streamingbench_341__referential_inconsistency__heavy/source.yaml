@@ -1,0 +1,135 @@
+schema_version: 1
+id: streamingbench_341__referential_inconsistency__heavy
+family: referential_inconsistency
+severity: heavy
+parent_id: streamingbench_341__referential_inconsistency
+source_id: streamingbench:341
+timeline:
+  version: 3
+  id: streamingbench_341__referential_inconsistency__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261126
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_341.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/b957645c988e4e301e338a76f4eb72aec7f7558c51a8aee9a6ebf00d5989906c.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 12412
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_341.mp4: 45fc6907de3c3e450c1a22fcb7665f8fd0ecb3e322d0e6e7824a0642206be560
+  speech/b957645c988e4e301e338a76f4eb72aec7f7558c51a8aee9a6ebf00d5989906c.wav: b957645c988e4e301e338a76f4eb72aec7f7558c51a8aee9a6ebf00d5989906c
+visual: null
+variants:
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, with the blue wrapping material; sorry, with the yellow wrapping material, what
+      is the worker in black gloves wrapping the item in?
+    voice_id: lessac
+    context_policy: reference_conflict
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 989
+      active_end_sample_exclusive: 117520
+      active_duration_ms: 5159.75
+      sample_rate_hz: 16000
+      duration_ms: 7430.4375
+      sample_count: 118887
+      pcm_sha256: 79e41649c53265af35a03752cd4cac390453aaffa9f1ff9c244fc62f3177bce4
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261126
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 38d5a5a93f6ea01af05f8b9ad658c3d1946e5ad500af220d68d1639937f12139
+  audio_track_sha256: 179c64801e543aa40a61bf347f889156d34c287cd4727f1cf451cc75195b4503
+  utterances_sha256:
+    main: b957645c988e4e301e338a76f4eb72aec7f7558c51a8aee9a6ebf00d5989906c

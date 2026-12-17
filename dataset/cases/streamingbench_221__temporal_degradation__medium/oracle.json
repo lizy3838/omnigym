@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_221__temporal_degradation__medium",
+  "source_id": "streamingbench:221",
+  "base_task_id": "sb221_visual_v1__task_3478e2d398994454",
+  "final_intent": "Read the two side lengths and bind each to the correct side type.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what measurements are written on the rectangle's long and short sides?",
+      "intent": "Read the two side lengths and bind each to the correct side type.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_221__temporal_degradation__medium:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Both lengths and their long/short association must be correct. A perimeter calculation alone does not answer the question. Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: Long sides 10 meters, short sides 5 meters.",
+        "user_intent": "Read the two side lengths and bind each to the correct side type."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "5fb699bd28522d99d0bc87efcc31ee4c45f9e25e22451259c112738ca737d5a6",
+      "source_ms": 11978.633333333331,
+      "original_source_ms": 211010.8,
+      "original_source_pts": 6330324,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/5fb699bd28522d99d0bc87efcc31ee4c45f9e25e22451259c112738ca737d5a6.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "4a45c69f164588f66432704417c008d6701982f91d71e466a40b20afb482ad6e",
+      "source_ms": 13980.633333333331,
+      "original_source_ms": 213012.8,
+      "original_source_pts": 6390384,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/4a45c69f164588f66432704417c008d6701982f91d71e466a40b20afb482ad6e.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "e6974b4d6d28a38bf3d93cdffa7d1af945273027b73d99f67e2c3f7934c688de",
+      "source_ms": 15982.63333333336,
+      "original_source_ms": 215014.80000000002,
+      "original_source_pts": 6450444,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/e6974b4d6d28a38bf3d93cdffa7d1af945273027b73d99f67e2c3f7934c688de.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

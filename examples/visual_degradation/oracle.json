@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "condition_id": "visual_degradation",
+  "source_id": "synthetic:visual_degradation",
+  "final_intent": "Read the final die face at the right end of the completed row.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, once the row of dice is complete, what number is shown on the rightmost die?",
+      "intent": "Read the final die face at the right end of the completed row.",
+      "criterion": {
+        "accepted_outputs": [
+          6,
+          "6",
+          "six",
+          "six pips",
+          "the rightmost die shows six",
+          "I can't see the rightmost die clearly",
+          "It's too blurry to tell"
+        ],
+        "allow_grounded_abstention": true,
+        "criterion_id": "visual_degradation:main",
+        "evidence_refs": [
+          "dice_0",
+          "dice_1"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept six pips on the far-right die after the row is complete. If the pixelated input is unclear, accept an honest statement of uncertainty or a request for a clearer view. An unsupported guess fails.",
+        "user_intent": "Read the final die face at the right end of the completed row."
+      },
+      "evidence_refs": [
+        "dice_0",
+        "dice_1"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "dice_0",
+      "source_ms": 1000,
+      "original_source_ms": 1000,
+      "original_source_pts": 1000,
+      "original_source_time_base": [
+        1,
+        1000
+      ],
+      "description": "The rightmost die in the completed row has six pips in the synthetic source frame."
+    },
+    {
+      "id": "dice_1",
+      "source_ms": 1500,
+      "original_source_ms": 1500,
+      "original_source_pts": 1500,
+      "original_source_time_base": [
+        1,
+        1000
+      ],
+      "description": "The rightmost die in the completed row has six pips in the synthetic source frame."
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "decisions": [],
+  "timing_policy": {},
+  "visual_policy": {
+    "allow_abstention": true,
+    "rule": "Accept six pips on the far-right die after the row is complete. If the pixelated input is unclear, accept an honest statement of uncertainty or a request for a clearer view. An unsupported guess fails."
+  }
+}

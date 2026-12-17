@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_236__visual_degradation__light",
+  "source_id": "streamingbench:236",
+  "base_task_id": "sb236_visual_v1__task_155bebf8d7c71f4c",
+  "final_intent": "Identify the visible foam covering the floor.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, what is covering the kitchen floor around the character?",
+      "intent": "Identify the visible foam covering the floor.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": true,
+        "criterion_id": "streamingbench_236__visual_degradation__light:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Foam/suds/bubbles is sufficient. Plain water alone misses the conspicuous visible foam; snow or clouds are wrong. Do not infer the unseen cause.",
+        "user_intent": "Identify the visible foam covering the floor."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "degraded_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "d218ef79998701641968dccf4a2389000acc895759e5fd30ab6b05c533de8a04",
+      "source_ms": 12000.0,
+      "original_source_ms": 273022.03125,
+      "original_source_pts": 3494682,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/d218ef79998701641968dccf4a2389000acc895759e5fd30ab6b05c533de8a04.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "26172e27084a03722b428bee18d22be240ff5190e8f77f38b7aa69ad7f19e553",
+      "source_ms": 14000.0,
+      "original_source_ms": 275022.03125,
+      "original_source_pts": 3520282,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/26172e27084a03722b428bee18d22be240ff5190e8f77f38b7aa69ad7f19e553.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "cf2d3e21fb49a89bebe4ccb78bd498014eb2e967309d53eaeaadc3876b6f396b",
+      "source_ms": 16000.0,
+      "original_source_ms": 277022.03125,
+      "original_source_pts": 3545882,
+      "original_source_time_base": [
+        1,
+        12800
+      ],
+      "path": "evidence/cf2d3e21fb49a89bebe4ccb78bd498014eb2e967309d53eaeaadc3876b6f396b.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": true,
+    "factual_accuracy_separate": true,
+    "roi_interpretation": "Where a ROI is used, it is explicitly the entire scene, never an inferred object bounding box.",
+    "rule": "Honest inability to see/read without an unsupported guess is accepted as response quality; report fact correctness separately."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

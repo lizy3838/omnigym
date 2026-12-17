@@ -1,0 +1,176 @@
+schema_version: 1
+id: streamingbench_61__intent_evolution__medium
+family: intent_evolution
+severity: medium
+parent_id: streamingbench_61__intent_evolution
+source_id: streamingbench:61
+timeline:
+  version: 3
+  id: streamingbench_61__intent_evolution__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20261157
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_061.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 7407
+    - id: final
+      audio_path: speech/be6eb0275b83016fd2523beab4c66c035d7a6f2e6fa76771e7fce3548333d44e.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_started
+        after_speech_id: initial
+        require_completed: false
+        delay_ms: 700
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_061.mp4: 3c6f559132a1aed1d17aaa26b066ab2c569d51df495fe43ac077f01c19b87534
+  speech/1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4.wav: 1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4
+  speech/be6eb0275b83016fd2523beab4c66c035d7a6f2e6fa76771e7fce3548333d44e.wav: be6eb0275b83016fd2523beab4c66c035d7a6f2e6fa76771e7fce3548333d44e
+visual: null
+variants:
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, which name is on the upper right coaster?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1026
+      active_end_sample_exclusive: 45094
+      active_duration_ms: 2024.75
+      sample_rate_hz: 16000
+      duration_ms: 3018.625
+      sample_count: 48298
+      pcm_sha256: 48c7142c6dd9c1f0bd9f6893d3a3dc7cb245539921d9a49e2974b8d0b90cbf99
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Actually, on those personalized coasters, which name was below Emily and Brad?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 970
+      active_end_sample_exclusive: 74547
+      active_duration_ms: 3387.0625
+      sample_rate_hz: 16000
+      duration_ms: 4760.125
+      sample_count: 76162
+      pcm_sha256: a6fc41eae8edc5e59637f9a4b485e21217a0a8796db2385749f8442978110ab4
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids:
+  - initial
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261157
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 5c6a7d7ce37f095da44af891c5d6786c3ba045da9e393c74008e34ab72142117
+  audio_track_sha256: 5b64d2ea4ef5f44103d29f0f77a95ff3dce7d69cd67d7097d80db32151971cdc
+  utterances_sha256:
+    initial: 1a5cacd13e6fc58b116c4f589a976fff3481830614749172833acd0f1abe33f4
+    final: be6eb0275b83016fd2523beab4c66c035d7a6f2e6fa76771e7fce3548333d44e

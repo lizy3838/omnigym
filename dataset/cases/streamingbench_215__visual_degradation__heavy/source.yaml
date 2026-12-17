@@ -1,0 +1,180 @@
+schema_version: 1
+id: streamingbench_215__visual_degradation__heavy
+family: visual_degradation
+severity: heavy
+parent_id: streamingbench_215__visual_degradation
+source_id: streamingbench:215
+timeline:
+  version: 3
+  id: streamingbench_215__visual_degradation__heavy
+  duration_ms: 240000
+  deterministic:
+    seed: 20261017
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_215.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/d3e29bbed16c9ce672f0bd6dd9fb70ac67fa6bd44b21775b268391937c8b2698.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_215.mp4: 08b69bf9537b91c3536aa90a8c28fbcbf0d74f35ef22df3148b223ca486721ff
+  speech/d3e29bbed16c9ce672f0bd6dd9fb70ac67fa6bd44b21775b268391937c8b2698.wav: d3e29bbed16c9ce672f0bd6dd9fb70ac67fa6bd44b21775b268391937c8b2698
+visual:
+  blur_radius: null
+  end_pts: 12091079
+  evidence_pts:
+  - 5250245
+  - 5280275
+  - 5310305
+  kind: pixelate
+  occlusion_rgb: null
+  pixel_size: 64
+  roi:
+    height: 720
+    width: 1280
+    x: 0
+    y: 0
+  seed: 20261017
+  start_pts: 4890886
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 720
+    width: 1280
+    x: 0
+    y: 0
+  time_base: 1/30000
+variants:
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: pixelate
+    spec:
+      end_pts: 12091079
+      evidence_pts:
+      - 5250245
+      - 5280275
+      - 5310305
+      kind: pixelate
+      pixel_size: 64
+      roi:
+        height: 720
+        width: 1280
+        x: 0
+        y: 0
+      seed: 20261017
+      start_pts: 4890886
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 720
+        width: 1280
+        x: 0
+        y: 0
+      time_base: 1/30000
+  variant_id: pixelate
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, once the row of dice is complete, what number is shown on the rightmost die?
+    voice_id: lessac
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 987
+      active_end_sample_exclusive: 76474
+      active_duration_ms: 3334.6875
+      sample_rate_hz: 16000
+      duration_ms: 4980.6875
+      sample_count: 79691
+      pcm_sha256: 2c25d50637b2cfc7587341130caec4f11361f63ea71925e44d6395a21240ca59
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 163029.53333333333
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261017
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 6db04f4b8bf869722d6c5a5d60d227e04a5acd3cd8958770d22c9889256858dc
+  audio_track_sha256: d70b7b37f1f804d8063dbbb66ad9fb312c82fae8dda5fb1cc45a32d8968feaf1
+  utterances_sha256:
+    main: d3e29bbed16c9ce672f0bd6dd9fb70ac67fa6bd44b21775b268391937c8b2698

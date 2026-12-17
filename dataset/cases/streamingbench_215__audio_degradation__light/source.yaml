@@ -1,0 +1,148 @@
+schema_version: 1
+id: streamingbench_215__audio_degradation__light
+family: audio_degradation
+severity: light
+parent_id: streamingbench_215__audio_degradation
+source_id: streamingbench:215
+timeline:
+  version: 3
+  id: streamingbench_215__audio_degradation__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261016
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_215.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/542dc62875183ab5dbc92be92ca8e36a14e5309ea89b61112b185bc6a3e3ff01.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_215.mp4: 08b69bf9537b91c3536aa90a8c28fbcbf0d74f35ef22df3148b223ca486721ff
+  speech/542dc62875183ab5dbc92be92ca8e36a14e5309ea89b61112b185bc6a3e3ff01.wav: 542dc62875183ab5dbc92be92ca8e36a14e5309ea89b61112b185bc6a3e3ff01
+visual: null
+variants:
+- category: audio_degradation
+  description: ''
+  parameters:
+    snr_db: 20
+    stage_ids:
+    - main
+    subtype: brown
+  variant_id: brown
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, once the row of dice is complete, what number is shown on the rightmost die?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: audio_condition
+      active_start_sample: 58
+      active_end_sample_exclusive: 79669
+      active_duration_ms: 4169.875
+      sample_rate_hz: 16000
+      duration_ms: 4980.6875
+      sample_count: 79691
+      pcm_sha256: 0b7fced59e83be8819327edc9c8787d67199f3f89c17e4a42e7ce1b934fa73cb
+      subtype: brown
+      snr_db: 20.0
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+      noise:
+        subtype: brown
+        generator: numpy.PCG64
+        seed: 823511954
+        low_frequency_floor_hz: 20
+        spectral_amplitude_power: -1.0
+        nonstationary_envelope: false
+      common_gain: 1.0
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 163029.53333333333
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261016
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: c8a2f5b87a1350829428f864460b3a212a3197d5c80bb13ed34f0c2363136bfb
+  audio_track_sha256: b82f436b7c9aed2d7ab2c56b8141314e422ae163d7cf56ef4ebb5242e057d0d7
+  utterances_sha256:
+    main: 542dc62875183ab5dbc92be92ca8e36a14e5309ea89b61112b185bc6a3e3ff01

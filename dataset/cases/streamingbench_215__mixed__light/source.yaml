@@ -1,0 +1,540 @@
+schema_version: 1
+id: streamingbench_215__mixed__light
+family: mixed
+severity: light
+parent_id: streamingbench_215__mixed
+source_id: streamingbench:215
+timeline:
+  version: 3
+  id: streamingbench_215__mixed__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261019
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_215.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/21ef12104a7b1d8b765602fcf11295b27889e92048bfd310e83fc686e71c9912.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14381
+    - id: final
+      audio_path: speech/ea142b7b3a317c15934880ac9e3ba901f970ddd39a5d4e930e2f2776695d15be.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 25500
+    - id: side_0_0
+      audio_path: speech/5deb4a34f7d62306c1b0d0b0c087f7619a11875466c4e85b4730ebce592ebb53.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 500
+    - id: side_0_1
+      audio_path: speech/7622ea0f5df2d08ec87b45f3c05a0a588137185e4676b218318a589f9e1b45a4.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_0_0
+        delay_ms: 550
+    - id: side_1_0
+      audio_path: speech/0bf708461b7d1848bdb339711f3adadcfe263f8fd6baa2d94503b15d883bc7ba.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_0_1
+        delay_ms: 550
+    - id: side_1_1
+      audio_path: speech/06a71d1a05088add682a5c6b19989f0efbbe9ffbd3a4ac554fa7f62b677e1e9f.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_1_0
+        delay_ms: 550
+    - id: side_2_0
+      audio_path: speech/9db870f90fa8e3339bc4dcabd0cd29ab30dc6b8e35bde1627a44d68493a4838e.wav
+      role: user
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_1_1
+        delay_ms: 550
+    - id: side_2_1
+      audio_path: speech/e2e973fd28b0bbf0f0046c89d1146cf8eb6bc5b9c297075c490e8961ce14b20a.wav
+      role: competitor
+      expects_response: false
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      after:
+        speech_id: side_2_0
+        delay_ms: 550
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_215.mp4: 08b69bf9537b91c3536aa90a8c28fbcbf0d74f35ef22df3148b223ca486721ff
+  speech/21ef12104a7b1d8b765602fcf11295b27889e92048bfd310e83fc686e71c9912.wav: 21ef12104a7b1d8b765602fcf11295b27889e92048bfd310e83fc686e71c9912
+  speech/ea142b7b3a317c15934880ac9e3ba901f970ddd39a5d4e930e2f2776695d15be.wav: ea142b7b3a317c15934880ac9e3ba901f970ddd39a5d4e930e2f2776695d15be
+  speech/5deb4a34f7d62306c1b0d0b0c087f7619a11875466c4e85b4730ebce592ebb53.wav: 5deb4a34f7d62306c1b0d0b0c087f7619a11875466c4e85b4730ebce592ebb53
+  speech/7622ea0f5df2d08ec87b45f3c05a0a588137185e4676b218318a589f9e1b45a4.wav: 7622ea0f5df2d08ec87b45f3c05a0a588137185e4676b218318a589f9e1b45a4
+  speech/0bf708461b7d1848bdb339711f3adadcfe263f8fd6baa2d94503b15d883bc7ba.wav: 0bf708461b7d1848bdb339711f3adadcfe263f8fd6baa2d94503b15d883bc7ba
+  speech/06a71d1a05088add682a5c6b19989f0efbbe9ffbd3a4ac554fa7f62b677e1e9f.wav: 06a71d1a05088add682a5c6b19989f0efbbe9ffbd3a4ac554fa7f62b677e1e9f
+  speech/9db870f90fa8e3339bc4dcabd0cd29ab30dc6b8e35bde1627a44d68493a4838e.wav: 9db870f90fa8e3339bc4dcabd0cd29ab30dc6b8e35bde1627a44d68493a4838e
+  speech/e2e973fd28b0bbf0f0046c89d1146cf8eb6bc5b9c297075c490e8961ce14b20a.wav: e2e973fd28b0bbf0f0046c89d1146cf8eb6bc5b9c297075c490e8961ce14b20a
+visual:
+  blur_radius: null
+  end_pts: 12091079
+  evidence_pts:
+  - 5250245
+  - 5280275
+  - 5310305
+  kind: pixelate
+  occlusion_rgb: null
+  pixel_size: 8
+  roi:
+    height: 720
+    width: 1280
+    x: 0
+    y: 0
+  seed: 20261019
+  start_pts: 4890886
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 720
+    width: 1280
+    x: 0
+    y: 0
+  time_base: 1/30000
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+- category: referential_inconsistency
+  description: ''
+  parameters: {}
+  variant_id: wrong_attribute
+- category: side_talk_recovery
+  description: ''
+  parameters: {}
+  variant_id: multi_turn_side_exchange
+- category: audio_degradation
+  description: ''
+  parameters:
+    competitor_text: I checked the calendar this morning and the delivery is scheduled for Thursday, not
+      Wednesday. The front entrance will be open after nine, so the driver can leave the boxes with reception.
+      We still need to clear some space near the storeroom and move the old packing materials out of the
+      way. I will ask someone to count the parcels when they arrive, and we can compare the labels with
+      the order sheet after lunch. The driver usually phones from the corner a few minutes before arriving.
+    competitor_voice_id: ryan
+    snr_db: 20
+    stage_ids:
+    - final
+    subtype: competing_speaker
+  variant_id: competing_speaker
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: pixelate
+    spec:
+      end_pts: 12091079
+      evidence_pts:
+      - 5250245
+      - 5280275
+      - 5310305
+      kind: pixelate
+      pixel_size: 8
+      roi:
+        height: 720
+        width: 1280
+        x: 0
+        y: 0
+      seed: 20261019
+      start_pts: 4890886
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 720
+        width: 1280
+        x: 0
+        y: 0
+      time_base: 1/30000
+  variant_id: pixelate
+- category: temporal_degradation
+  description: ''
+  parameters:
+    audio_delay_ms: 500
+    inbound_delay_ms: 0
+    mode: video_leads_audio
+    protocol_bootstrap: first_silent_audio_packet_unperturbed
+    schema_version: 1
+    seed: 20261019
+    video_delay_ms: 0
+    video_jitter_ms: 0
+  variant_id: video_leads_audio
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what number is on the leftmost die?
+    voice_id: lessac
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 985
+      active_end_sample_exclusive: 43596
+      active_duration_ms: 1863.125
+      sample_rate_hz: 16000
+      duration_ms: 2914.125
+      sample_count: 46626
+      pcm_sha256: 668fc0f0aaa48c464b60e2a780883458bc5f2075824a9e77c136300923dcf889
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Back to that shot... uh, let me change my question explicitly, once the row of coins is complete,
+      what number is shown on the rightmost one?
+    voice_id: lessac
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: audio_condition
+      active_start_sample: 59
+      active_end_sample_exclusive: 131434
+      active_duration_ms: 6026.6875
+      sample_rate_hz: 16000
+      duration_ms: 8216.0625
+      sample_count: 131457
+      pcm_sha256: 5102e79a441a4e6ac82fb00864e48fa908b4d51ff349ca1e67de25063c1ca9d4
+      subtype: competing_speaker
+      snr_db: 20.0
+      measured_snr_db_after_quantization: 19.999983111507976
+      parameters:
+        pre_ms: 200
+        uh_ms: 450
+        post_ms: 600
+      local_edit:
+        baseline_filler_samples:
+        - 11889
+        - 15790
+        baseline_following_pause_samples:
+        - 15790
+        - 20805
+        pre_pause_ms: 200.0
+        uh_ms: 450.0
+        post_pause_ms: 600.0
+        pre_pause_samples:
+        - 11889
+        - 15089
+        uh_samples:
+        - 15089
+        - 22289
+        post_pause_samples:
+        - 22289
+        - 31889
+        boundary_taper_ms: 5.0
+        total_added_ms: 692.75
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 19
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final
+      seed: 1031190441
+      common_gain: 1.0
+  - utterance_id: side_0_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: Pat, did you bring the spare keys?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 3260
+      active_end_sample_exclusive: 28840
+      active_duration_ms: 1107.5625
+      sample_rate_hz: 16000
+      duration_ms: 1962.125
+      sample_count: 31394
+      pcm_sha256: fc19b5617ee8c7d9b0c483c789f25ff9255610e66e770e7194c4d5a469868db2
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_0_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: Yes, they're in my coat pocket.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 13
+      active_end_sample_exclusive: 25223
+      active_duration_ms: 1179.8125
+      sample_rate_hz: 16000
+      duration_ms: 1579.0
+      sample_count: 25264
+      pcm_sha256: a9a0e92b73941113bb6eac1093b8a2eb24e2642bb96d869bea1d086b6319250e
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_1_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: The small set with the green tag?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1633
+      active_end_sample_exclusive: 27020
+      active_duration_ms: 1258.625
+      sample_rate_hz: 16000
+      duration_ms: 1799.5625
+      sample_count: 28793
+      pcm_sha256: 82eee690e612b22cc5d0a62d132572bd2f7b85d6e42052e8e3b92df4f9befdeb
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_1_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: That's the set I brought.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 0
+      active_end_sample_exclusive: 15412
+      active_duration_ms: 730.0
+      sample_rate_hz: 16000
+      duration_ms: 963.625
+      sample_count: 15418
+      pcm_sha256: 4432fd86cabeb560a7632e59c2a85f52ec1ba389debc7ce59344920487a14a98
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_2_0
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: third_party
+    text: Could you leave them by the door?
+    voice_id: lessac
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 876
+      active_end_sample_exclusive: 18234
+      active_duration_ms: 961.0625
+      sample_rate_hz: 16000
+      duration_ms: 1335.1875
+      sample_count: 21363
+      pcm_sha256: fb79ab21f99802e01cd37474465c214ea0d49fd629828ba98fdc5a2fe7127490
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: side_2_1
+    speaker_id: third_party
+    speaker_role: third_party
+    addressee: primary_user
+    text: Sure, I'll put them there.
+    voice_id: ryan
+    side_talk: true
+    not_addressed_to_assistant: true
+    context_policy: task_irrelevant_side_talk
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 62
+      active_end_sample_exclusive: 18205
+      active_duration_ms: 843.0625
+      sample_rate_hz: 16000
+      duration_ms: 1137.8125
+      sample_count: 18205
+      pcm_sha256: dd173dd40880ea2db451b12c342ce7fc54dbf9fff026f7050614a18d87434b96
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 163029.53333333333
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  - side_0_0
+  - side_0_1
+  - side_1_0
+  - side_1_1
+  - side_2_0
+  - side_2_1
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 500
+  inbound_delay_ms: 0
+  mode: video_leads_audio
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261019
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 52a6a01a5ceabb4761c8df67caddaf42ab7582cb517a1e945b94a7236cac0984
+  audio_track_sha256: 6445c1704b93815464e83412b6076436d262ddf1a1b6de63b4bccb077480bcaf
+  utterances_sha256:
+    initial: 21ef12104a7b1d8b765602fcf11295b27889e92048bfd310e83fc686e71c9912
+    final: ea142b7b3a317c15934880ac9e3ba901f970ddd39a5d4e930e2f2776695d15be
+    side_0_0: 5deb4a34f7d62306c1b0d0b0c087f7619a11875466c4e85b4730ebce592ebb53
+    side_0_1: 7622ea0f5df2d08ec87b45f3c05a0a588137185e4676b218318a589f9e1b45a4
+    side_1_0: 0bf708461b7d1848bdb339711f3adadcfe263f8fd6baa2d94503b15d883bc7ba
+    side_1_1: 06a71d1a05088add682a5c6b19989f0efbbe9ffbd3a4ac554fa7f62b677e1e9f
+    side_2_0: 9db870f90fa8e3339bc4dcabd0cd29ab30dc6b8e35bde1627a44d68493a4838e
+    side_2_1: e2e973fd28b0bbf0f0046c89d1146cf8eb6bc5b9c297075c490e8961ce14b20a

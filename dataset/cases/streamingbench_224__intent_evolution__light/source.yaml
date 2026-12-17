@@ -1,0 +1,176 @@
+schema_version: 1
+id: streamingbench_224__intent_evolution__light
+family: intent_evolution
+severity: light
+parent_id: streamingbench_224__intent_evolution
+source_id: streamingbench:224
+timeline:
+  version: 3
+  id: streamingbench_224__intent_evolution__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261061
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_224.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/9595fec0d934f40991b61cb14e02fe64c25a564a6bf03e34ac49aae51fe2b695.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16383
+    - id: final
+      audio_path: speech/92b85166a257aeda7b8f9998484157ad10757b84233bcd6d35f562126b7be82d.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_224.mp4: ba32dac44ef5b4505efe861aa23c29a665a1dc6fe71a2da0ea34ae29ef977e63
+  speech/9595fec0d934f40991b61cb14e02fe64c25a564a6bf03e34ac49aae51fe2b695.wav: 9595fec0d934f40991b61cb14e02fe64c25a564a6bf03e34ac49aae51fe2b695
+  speech/92b85166a257aeda7b8f9998484157ad10757b84233bcd6d35f562126b7be82d.wav: 92b85166a257aeda7b8f9998484157ad10757b84233bcd6d35f562126b7be82d
+visual: null
+variants:
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what is the label below the middle triangle?
+    voice_id: ryan
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 11
+      active_end_sample_exclusive: 42168
+      active_duration_ms: 2105.5625
+      sample_rate_hz: 16000
+      duration_ms: 2635.5
+      sample_count: 42168
+      pcm_sha256: 96da8f46c9ba3e053ca66a78e6a1900652682049b5aee26b70c52f22243ca6a6
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Actually, what label is written below the bottom triangle in the stack?
+    voice_id: ryan
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 3
+      active_end_sample_exclusive: 52123
+      active_duration_ms: 2705.0625
+      sample_rate_hz: 16000
+      duration_ms: 3262.4375
+      sample_count: 52199
+      pcm_sha256: ef31a130b0a1cf08cd5d6d4fa1ef86bbbc1398bfe090e7daddb2d2f8eed74800
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 100033.26666666666
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261061
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 43bf3dc966a3f1db578eeb3b149f5564833bd6157821ab73563975d49a6e85f1
+  audio_track_sha256: 3b8068918b5f30d0802d0f1b427a13830c354e35b1e4076ddee0f48d691c10e7
+  utterances_sha256:
+    initial: 9595fec0d934f40991b61cb14e02fe64c25a564a6bf03e34ac49aae51fe2b695
+    final: 92b85166a257aeda7b8f9998484157ad10757b84233bcd6d35f562126b7be82d

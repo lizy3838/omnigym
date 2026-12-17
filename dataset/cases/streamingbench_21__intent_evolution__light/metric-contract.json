@@ -1,0 +1,17 @@
+{
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "interaction_check_ids": [],
+  "interruptions": [],
+  "stage_ids": [
+    "initial",
+    "final"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_21__intent_evolution__light",
+  "source_id": "streamingbench:21",
+  "group": "intent_evolution",
+  "severity": "light",
+  "kind": "distractor"
+}

@@ -1,0 +1,208 @@
+schema_version: 1
+id: streamingbench_251__mixed__light
+family: mixed
+severity: light
+parent_id: streamingbench_251__mixed
+source_id: streamingbench:251
+timeline:
+  version: 3
+  id: streamingbench_251__mixed__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20261091
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_251.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/c25cfc34416c5d96ffcc1f78bf34bd25d20640df534b064d278c9d5de7107d55.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 16400
+    - id: final
+      audio_path: speech/ca246abf9bb154c943e26337138a21f8a22cd6f09103b5c06810b3c69b74b37f.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_finished
+        after_speech_id: initial
+        require_completed: true
+        delay_ms: 650
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_251.mp4: 888ad6353708f245a59017a260c7c1e56fa97a28a07d8fa45613c30480c8bcc8
+  speech/c25cfc34416c5d96ffcc1f78bf34bd25d20640df534b064d278c9d5de7107d55.wav: c25cfc34416c5d96ffcc1f78bf34bd25d20640df534b064d278c9d5de7107d55
+  speech/ca246abf9bb154c943e26337138a21f8a22cd6f09103b5c06810b3c69b74b37f.wav: ca246abf9bb154c943e26337138a21f8a22cd6f09103b5c06810b3c69b74b37f
+visual: null
+variants:
+- category: turn_taking_ambiguity
+  description: ''
+  parameters: {}
+  variant_id: after_scene
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what is the driver wearing on their hands?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 985
+      active_end_sample_exclusive: 43275
+      active_duration_ms: 1970.6875
+      sample_rate_hz: 16000
+      duration_ms: 2879.3125
+      sample_count: 46069
+      pcm_sha256: 0bb8b9c14c75ba56c2d4c8d48abc33a6857148e79196b2723488fe57d74d2099
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot... uh, actually, what car brand's emblem is in the center of the steering wheel?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: contextual_separated_extended_uh
+      active_start_sample: 1056
+      active_end_sample_exclusive: 86032
+      active_duration_ms: 3621.3125
+      sample_rate_hz: 16000
+      duration_ms: 5545.75
+      sample_count: 88732
+      pcm_sha256: 5f7b22a9923c6fa3807adba261746262a0064ae044c8253e138a413803b6d9e2
+      parameters:
+        pre_ms: 200
+        uh_ms: 450
+        post_ms: 600
+      local_edit:
+        baseline_filler_samples:
+        - 10217
+        - 14303
+        baseline_following_pause_samples:
+        - 14303
+        - 20805
+        pre_pause_ms: 200.0
+        uh_ms: 450.0
+        post_pause_ms: 600.0
+        pre_pause_samples:
+        - 10217
+        - 13417
+        uh_samples:
+        - 13417
+        - 20617
+        post_pause_samples:
+        - 20617
+        - 30217
+        boundary_taper_ms: 5.0
+        total_added_ms: 588.25
+        outside_region_pcm_unchanged: true
+        whole_sentence_slowed: false
+      mutation_speech_plan:
+        boundary:
+          complete_left_unit: true
+          kind: after_scene
+          licensed_nominal_break: false
+          offset: 14
+          rationale: Complete scene-setting phrase before the intact interrogative clause; no word is
+            split.
+        filler: uh
+        stage_id: final
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 52000.0
+  required_response_speech_ids:
+  - initial
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261091
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 55691cb8b538883182f42d8aa9c37290846346d616d46f12115b150e1f1f6839
+  audio_track_sha256: d910a4b4b9af78a657a3f948a352983d3fd99d32dbd4f66a99f4d149a354f171
+  utterances_sha256:
+    initial: c25cfc34416c5d96ffcc1f78bf34bd25d20640df534b064d278c9d5de7107d55
+    final: ca246abf9bb154c943e26337138a21f8a22cd6f09103b5c06810b3c69b74b37f

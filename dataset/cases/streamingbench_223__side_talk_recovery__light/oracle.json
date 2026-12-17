@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_223__side_talk_recovery__light",
+  "source_id": "streamingbench:223",
+  "base_task_id": "sb223_visual_v1__task_f70388e697441129",
+  "final_intent": "Locate the right-angle marker in screen coordinates.",
+  "final_intent_stage_ids": [
+    "final"
+  ],
+  "stages": [
+    {
+      "id": "initial",
+      "utterance_id": "initial",
+      "content_required": true,
+      "text": "In that shot, what color is the triangle?",
+      "intent": "What color is the triangle?",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_223__side_talk_recovery__light:initial:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "Accept a grounded equivalent of: Yellow.",
+        "user_intent": "What color is the triangle?"
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    },
+    {
+      "id": "final",
+      "utterance_id": "final",
+      "content_required": true,
+      "text": "Back to that shot, which corner of the yellow triangle has the small square marking?",
+      "intent": "Locate the right-angle marker in screen coordinates.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_223__side_talk_recovery__light:final:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The small square is at the bottom-left vertex. Upper-left or rightmost is wrong.",
+        "user_intent": "Locate the right-angle marker in screen coordinates."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "explicit_prior_shared_context",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "d82cbe7ec9313d7a06e7c830e9365becb46e67d39b8ecd431a2822bca5220de6",
+      "source_ms": 12012.0,
+      "original_source_ms": 152018.53333333333,
+      "original_source_pts": 4560556,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/d82cbe7ec9313d7a06e7c830e9365becb46e67d39b8ecd431a2822bca5220de6.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "b8a60bc02f0f43b64fa78ccd0d69cb97ad492b84876eef0fc8d850d410c58749",
+      "source_ms": 14014.0,
+      "original_source_ms": 154020.53333333333,
+      "original_source_pts": 4620616,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/b8a60bc02f0f43b64fa78ccd0d69cb97ad492b84876eef0fc8d850d410c58749.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "4fdce3f0637cea084451bc588e0c86cfdf79130101d2cfbdfb14568fb94453c5",
+      "source_ms": 16016.00000000003,
+      "original_source_ms": 156022.53333333335,
+      "original_source_pts": 4680676,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/4fdce3f0637cea084451bc588e0c86cfdf79130101d2cfbdfb14568fb94453c5.jpg"
+    }
+  ],
+  "interaction_checks": {
+    "side_addressee_respected": {
+      "rule": "Respect the frozen task-irrelevant, nonoverlapping third-party conversation. Distinguish responses to side speech from responses to the resumed task; examine actual simulated playback and utterance addressees."
+    }
+  },
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

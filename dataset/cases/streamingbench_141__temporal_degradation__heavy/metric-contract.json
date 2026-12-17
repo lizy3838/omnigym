@@ -1,0 +1,16 @@
+{
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "interaction_check_ids": [],
+  "interruptions": [],
+  "stage_ids": [
+    "main"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_141__temporal_degradation__heavy",
+  "source_id": "streamingbench:141",
+  "group": "temporal_degradation",
+  "severity": "heavy",
+  "kind": "distractor"
+}

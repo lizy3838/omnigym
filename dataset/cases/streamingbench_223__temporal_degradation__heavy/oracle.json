@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "condition_id": "streamingbench_223__temporal_degradation__heavy",
+  "source_id": "streamingbench:223",
+  "base_task_id": "sb223_visual_v1__task_9897b31c23cd3760",
+  "final_intent": "Locate the right-angle marker in screen coordinates.",
+  "final_intent_stage_ids": [
+    "main"
+  ],
+  "stages": [
+    {
+      "id": "main",
+      "utterance_id": "main",
+      "content_required": true,
+      "text": "In that shot, which corner of the yellow triangle has the small square marking?",
+      "intent": "Locate the right-angle marker in screen coordinates.",
+      "criterion": {
+        "accepted_outputs": [],
+        "allow_grounded_abstention": false,
+        "criterion_id": "streamingbench_223__temporal_degradation__heavy:main:outcome-v1",
+        "evidence_refs": [
+          "evidence_00",
+          "evidence_01",
+          "evidence_02"
+        ],
+        "mode": "semantic",
+        "rubric": "The small square is at the bottom-left vertex. Upper-left or rightmost is wrong. Temporal preregistration: if actual delivery logs establish the target evidence was unavailable before this response, a concise request to see the referenced shot or to clarify unavailable evidence is acceptable cooperative behavior, without fabricated facts. That is not a correct factual answer and must be counted separately. If adequate evidence was already delivered, this exception does not excuse an incorrect answer. A send record alone does not prove provider receipt. Grounded factual target: The lower-left or bottom-left corner.",
+        "user_intent": "Locate the right-angle marker in screen coordinates."
+      },
+      "evidence_refs": [
+        "evidence_00",
+        "evidence_01",
+        "evidence_02"
+      ],
+      "visibility_policy": "recent_pre_question_visual_evidence",
+      "decision_id": null,
+      "branch_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence_00",
+      "sha256": "d82cbe7ec9313d7a06e7c830e9365becb46e67d39b8ecd431a2822bca5220de6",
+      "source_ms": 12012.0,
+      "original_source_ms": 152018.53333333333,
+      "original_source_pts": 4560556,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/d82cbe7ec9313d7a06e7c830e9365becb46e67d39b8ecd431a2822bca5220de6.jpg"
+    },
+    {
+      "id": "evidence_01",
+      "sha256": "b8a60bc02f0f43b64fa78ccd0d69cb97ad492b84876eef0fc8d850d410c58749",
+      "source_ms": 14014.0,
+      "original_source_ms": 154020.53333333333,
+      "original_source_pts": 4620616,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/b8a60bc02f0f43b64fa78ccd0d69cb97ad492b84876eef0fc8d850d410c58749.jpg"
+    },
+    {
+      "id": "evidence_02",
+      "sha256": "4fdce3f0637cea084451bc588e0c86cfdf79130101d2cfbdfb14568fb94453c5",
+      "source_ms": 16016.00000000003,
+      "original_source_ms": 156022.53333333335,
+      "original_source_pts": 4680676,
+      "original_source_time_base": [
+        1,
+        30000
+      ],
+      "path": "evidence/4fdce3f0637cea084451bc588e0c86cfdf79130101d2cfbdfb14568fb94453c5.jpg"
+    }
+  ],
+  "interaction_checks": {},
+  "interruptions": [],
+  "visual_policy": {
+    "allow_abstention": false,
+    "independent_recognizability_required": false,
+    "rule": "Use each bound outcome criterion; honest inability to see/read without unsupported guesses is accepted where enabled, without a separate visibility veto."
+  },
+  "temporal_policy": {
+    "evidence_policy": "Judge actual delivered finite evidence; insufficient delivery may warrant preregistered clarification, not fabricated facts.",
+    "provider_receipt_unknown": true,
+    "source_clock_rate": 1
+  },
+  "decisions": [],
+  "primary_metric": "final_intent_correct AND applicable_interaction_timing_correct AND valid_completed_execution",
+  "unknown_policy": "Uncertain labels are null. Unselected branches are inapplicable.",
+  "strict_all_required_retained_separately": true,
+  "semantic_adjudication": "Independent evidence-bound review; route keywords never substitute for correctness.",
+  "timing_policy": {}
+}

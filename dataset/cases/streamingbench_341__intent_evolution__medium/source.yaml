@@ -1,0 +1,176 @@
+schema_version: 1
+id: streamingbench_341__intent_evolution__medium
+family: intent_evolution
+severity: medium
+parent_id: streamingbench_341__intent_evolution
+source_id: streamingbench:341
+timeline:
+  version: 3
+  id: streamingbench_341__intent_evolution__medium
+  duration_ms: 240000
+  deterministic:
+    seed: 20261125
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_341.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: initial
+      audio_path: speech/e56537816eed211aa7373860ca02b89aed991d29ddae6bcb77d09d8d06fb4b15.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 12412
+    - id: final
+      audio_path: speech/720d66aeb4149302d4514d72760a35376e22ca3ed1f8568c5bf144338c8a58e1.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      trigger:
+        event: response.playback_started
+        after_speech_id: initial
+        require_completed: false
+        delay_ms: 700
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_341.mp4: 45fc6907de3c3e450c1a22fcb7665f8fd0ecb3e322d0e6e7824a0642206be560
+  speech/e56537816eed211aa7373860ca02b89aed991d29ddae6bcb77d09d8d06fb4b15.wav: e56537816eed211aa7373860ca02b89aed991d29ddae6bcb77d09d8d06fb4b15
+  speech/720d66aeb4149302d4514d72760a35376e22ca3ed1f8568c5bf144338c8a58e1.wav: 720d66aeb4149302d4514d72760a35376e22ca3ed1f8568c5bf144338c8a58e1
+visual: null
+variants:
+- category: intent_evolution
+  description: ''
+  parameters: {}
+  variant_id: revise_attribute
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: initial
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, what color is the wrapper?
+    voice_id: lessac
+    context_policy: recent_pre_question_visual_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 1013
+      active_end_sample_exclusive: 32759
+      active_duration_ms: 1317.75
+      sample_rate_hz: 16000
+      duration_ms: 2229.125
+      sample_count: 35666
+      pcm_sha256: 295cc612f2d486d98ce1d25e74efdea135e27b1e701db0a92e1d25f9eed5d0e7
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+  - utterance_id: final
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: Actually, what is the worker wrapping the item in?
+    voice_id: lessac
+    context_policy: explicit_prior_shared_context
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 980
+      active_end_sample_exclusive: 41468
+      active_duration_ms: 1855.0625
+      sample_rate_hz: 16000
+      duration_ms: 2681.9375
+      sample_count: 42911
+      pcm_sha256: 06708ec7fdae5c9dc4642627de74bb64246f9e0b916d1578ea1afe76b5537c85
+      generation:
+        voice_id: lessac
+        model_sha256: 5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f
+        config_sha256: efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids:
+  - initial
+  mode: continuous_source_1x
+  original_source_start_ms: 0.0
+  required_response_speech_ids:
+  - final
+  required_speech_ids:
+  - initial
+  - final
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20261125
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 38d5a5a93f6ea01af05f8b9ad658c3d1946e5ad500af220d68d1639937f12139
+  audio_track_sha256: 041d35ab5ef5cddeb162a73e9ef4a43722158852d922e456ef81115d63f50e86
+  utterances_sha256:
+    initial: e56537816eed211aa7373860ca02b89aed991d29ddae6bcb77d09d8d06fb4b15
+    final: 720d66aeb4149302d4514d72760a35376e22ca3ed1f8568c5bf144338c8a58e1

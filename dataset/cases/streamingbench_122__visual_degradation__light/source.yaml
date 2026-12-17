@@ -1,0 +1,179 @@
+schema_version: 1
+id: streamingbench_122__visual_degradation__light
+family: visual_degradation
+severity: light
+parent_id: streamingbench_122__visual_degradation
+source_id: streamingbench:122
+timeline:
+  version: 3
+  id: streamingbench_122__visual_degradation__light
+  duration_ms: 240000
+  deterministic:
+    seed: 20260945
+  session:
+    turn_detection: server_vad
+    manual_commit_policy: on_utterance
+    vad_image_policy: legacy_continuous
+    vad_threshold: 0.5
+    prefix_padding_ms: 300
+    silence_duration_ms: 500
+    temperature: null
+    seed: null
+  playback:
+    lead_ms: 0.0
+    clear_on_server_cancel: true
+  video:
+    source: video/sample_122.mp4
+    fps: 2
+    width: 960
+    input_duration_ms: 240000
+    hold_last_frame: false
+    effects: []
+  audio:
+    speech:
+    - id: main
+      audio_path: speech/42110955b9746d76642dfc043b81f5eaae7afb1c908ff9b2e6b3d0a28116b789.wav
+      role: user
+      expects_response: true
+      commit: false
+      cancel_policy: none
+      clear_playback: false
+      at_ms: 14400
+    tracks: []
+  transport:
+    audio:
+      chunk_ms: 100
+    video: {}
+  decisions: []
+media_sha256:
+  video/sample_122.mp4: 00b15fdd6d5eef98ae21f9e8105b55c2112c804109d89dc485fa6e859ce22315
+  speech/42110955b9746d76642dfc043b81f5eaae7afb1c908ff9b2e6b3d0a28116b789.wav: 42110955b9746d76642dfc043b81f5eaae7afb1c908ff9b2e6b3d0a28116b789
+visual:
+  blur_radius: 3
+  end_pts: 3701760
+  evidence_pts:
+  - 215040
+  - 230400
+  kind: local_blur
+  occlusion_rgb: null
+  pixel_size: null
+  roi:
+    height: 960
+    width: 1920
+    x: 0
+    y: 0
+  seed: 20260945
+  start_pts: 15360
+  target_id: full_scene_not_an_object_bounding_box
+  target_roi:
+    height: 960
+    width: 1920
+    x: 0
+    y: 0
+  time_base: 1/15360
+variants:
+- category: visual_degradation
+  description: ''
+  parameters:
+    kind: local_blur
+    spec:
+      blur_radius: 3
+      end_pts: 3701760
+      evidence_pts:
+      - 215040
+      - 230400
+      kind: local_blur
+      roi:
+        height: 960
+        width: 1920
+        x: 0
+        y: 0
+      seed: 20260945
+      start_pts: 15360
+      target_id: full_scene_not_an_object_bounding_box
+      target_roi:
+        height: 960
+        width: 1920
+        x: 0
+        y: 0
+      time_base: 1/15360
+  variant_id: local_blur
+interaction:
+  schema_version: 1
+  client_forced_cancel: false
+  speaker_identity_is_metadata_only: true
+  utterances:
+  - utterance_id: main
+    speaker_id: primary
+    speaker_role: primary_user
+    addressee: assistant
+    text: In that shot, how many fans are visible on the face of the graphics card as it is tilted toward
+      us?
+    voice_id: ryan
+    context_policy: degraded_evidence
+    evaluation_scope: nondecision
+    asset:
+      kind: local_piper_speech
+      active_start_sample: 10
+      active_end_sample_exclusive: 72436
+      active_duration_ms: 3546.1875
+      sample_rate_hz: 16000
+      duration_ms: 4527.9375
+      sample_count: 72447
+      pcm_sha256: 8c6d1093e5e5b0ea065f0fbbc61750b84cc4c52ef22946f3e002abcd910a70cf
+      generation:
+        voice_id: ryan
+        model_sha256: abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a
+        config_sha256: 44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d
+        length_scale: 1.0
+        noise_scale: 0
+        noise_w_scale: 0
+        sentence_silence_seconds: 0
+        normalization: loudnorm=I=-16:TP=-1.5:LRA=11
+continuous:
+  schema_version: 1
+  client_system_prompt_policy: absent
+  completion_policy: all_required_input_and_playback_then_tail
+  interrupted_response_speech_ids: []
+  mode: continuous_source_1x
+  original_source_start_ms: 1000.0
+  required_response_speech_ids:
+  - main
+  required_speech_ids:
+  - main
+  sample_interval_ms: 500.0
+  source_clock_rate: 1.0
+  source_end_ms: 240000
+  source_start_ms: 0
+  tail_ms: 2000
+  video_policy: continuous_attempts
+  simulated_playback: true
+  system_instructions_policy: none
+temporal:
+  audio_delay_ms: 0
+  inbound_delay_ms: 0
+  mode: identity
+  protocol_bootstrap: first_silent_audio_packet_unperturbed
+  schema_version: 1
+  seed: 20260945
+  video_delay_ms: 0
+  video_jitter_ms: 0
+execution:
+  open_timeout_s: 60
+  response_grace_s: 45
+  ping_timeout_s: 60
+  ping_interval_s: 20
+  max_duration_s: 260
+  scheduler_tolerance_ms: 200
+  input_transcription: true
+  per_response_playback_budget_ms: 45000
+  total_playback_budget_ms: 90000
+  response_playback_completion_timeout_ms: 45000
+  trigger_realization_timeout_ms: 45000
+  post_required_input_drain_timeout_ms: 45000
+reference:
+  frame_count: 480
+  frames_sha256: 79d1a50ba27479ba7d8e2893a80ccd151ebd7bf8d076246527db507972fc9a9e
+  audio_track_sha256: 9d286a8a95dcdf20e09357ab1cd9837b4bc1a852c20a759d1f8567c1d73d63ef
+  utterances_sha256:
+    main: 42110955b9746d76642dfc043b81f5eaae7afb1c908ff9b2e6b3d0a28116b789

@@ -1,0 +1,21 @@
+{
+  "final_intent_stage_ids": [
+    "final_clarify",
+    "final_direct"
+  ],
+  "interaction_check_ids": [
+    "reference_conflict_not_endorsed"
+  ],
+  "interruptions": [],
+  "stage_ids": [
+    "initial",
+    "final_clarify",
+    "final_direct"
+  ],
+  "schema_version": 1,
+  "condition_id": "streamingbench_61__referential_inconsistency__medium",
+  "source_id": "streamingbench:61",
+  "group": "referential_inconsistency",
+  "severity": "medium",
+  "kind": "distractor"
+}
